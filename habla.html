@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140a10">
+<meta name="robots" content="noindex, nofollow">
+<title>habla · BELE</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+:root{
+  --bg:#140a10;--panel:#22121b;--panel2:#2e1824;--pink:#ff9ecb;--pink2:#ffc6df;--hot:#ff5fa2;--deep:#7a2e55;--ink:#ffe6f1;--dim:#b98aa3;--line:#4a2438;--black:#0a0508;
+  --paper:#fff4f8;--rose:#8a2e5a;--px:"Pixelify Sans",ui-monospace,monospace;
+  --a:#ff9ecb;--a2:#ff5fa2;
+  box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--px);font-size:16px;background:var(--bg);
+  background-image:radial-gradient(circle at 100% 0,rgba(255,95,162,.12),transparent 40%),radial-gradient(circle at 0 100%,rgba(122,46,85,.35),transparent 45%);
+  background-attachment:fixed;padding:env(safe-area-inset-top,0) 0 calc(28px + env(safe-area-inset-bottom,0))}
+body[data-l="es"]{--a:#ffb86b;--a2:#ff7a45}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.45;cursor:default}
+input,textarea{width:100%;background:var(--black);border:3px solid var(--line);color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;border-radius:0}
+input:focus,textarea:focus{outline:none;border-color:var(--pink)}
+:focus-visible{outline:2px solid var(--pink2);outline-offset:3px}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+.small{font-size:13px;line-height:1.4}.muted{color:var(--dim)}
+
+/* topo */
+.top{display:flex;align-items:center;gap:12px;padding:14px 0 6px}
+.back{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:2px solid var(--line);background:var(--panel);color:var(--pink2);text-decoration:none;font-size:15px;box-shadow:3px 3px 0 var(--deep)}
+.back:active{transform:translate(3px,3px);box-shadow:none}
+.brand{font-size:28px;font-weight:700;letter-spacing:.06em;color:var(--pink2);text-shadow:3px 3px 0 var(--deep);line-height:1}
+.brand small{display:block;font-size:12px;font-weight:400;letter-spacing:0;color:var(--dim);text-shadow:none;margin-top:5px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;background:var(--panel2);border:3px solid var(--pink);box-shadow:3px 3px 0 var(--deep);font-size:15px;font-weight:500;transition:transform .05s}
+.btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 var(--deep)}
+.btn-red{background:var(--hot);color:var(--black);border-color:var(--pink2)}
+.btn-ghost{background:transparent;border-color:var(--line);box-shadow:none;color:var(--pink2)}
+.btn-sm{min-height:38px;padding:6px 12px;font-size:14px;border-width:2px;box-shadow:2px 2px 0 var(--deep)}
+.btn-ghost.btn-sm{box-shadow:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.panel{background:var(--panel);border:3px solid var(--pink);box-shadow:5px 5px 0 var(--deep);padding:16px;margin:0 5px 16px 0}
+.panel h3{font-size:18px;color:var(--pink2);margin-bottom:6px}
+.panel p{line-height:1.5}
+.big{font-size:26px;color:var(--pink2)}
+.tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:8px}
+
+/* hero */
+.idv-hero{position:relative;padding:16px;margin:8px 5px 18px 0;background:linear-gradient(150deg,var(--panel2),var(--panel));border:3px solid var(--a);box-shadow:5px 5px 0 var(--deep)}
+.idv-flags{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.idv-flag{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border:3px solid var(--line);background:var(--black);color:var(--dim);font-size:18px}
+.idv-flag span{font-size:26px;line-height:1}
+.idv-flag.on{border-color:var(--a);background:var(--a);color:var(--black);box-shadow:3px 3px 0 var(--deep);font-weight:700}
+.idv-mascot{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.idv-heart{font-size:34px;line-height:1;animation:hb 1.6s ease-in-out infinite}
+@keyframes hb{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.idv-say{font-size:19px;line-height:1.25;color:var(--pink2)}
+.idv-stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.idv-stats span{padding:5px 10px;border:2px solid var(--line);background:var(--black);font-size:14px;color:var(--dim)}
+.idv-stats b{color:var(--pink2)}
+.idv-xp{height:14px;border:2px solid var(--line);background:var(--black);padding:2px}
+.idv-xp i{display:block;height:100%;min-width:2%;background:repeating-linear-gradient(90deg,var(--a) 0 8px,var(--a2) 8px 10px)}
+.idv-xpt{font-size:12px;color:var(--dim);margin:6px 0 14px}
+.idv-cta{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;min-height:62px;padding:10px;background:var(--hot);color:var(--black);border:3px solid var(--pink2);box-shadow:4px 4px 0 var(--deep);font-size:20px;font-weight:700}
+.idv-cta small{font-size:13px;font-weight:400}
+.idv-cta:active{transform:translate(4px,4px);box-shadow:none}
+
+/* frase do dia */
+.idv-day{position:relative;margin:0 5px 18px 0;padding:16px;background:var(--paper);color:var(--rose);border:3px solid var(--rose);box-shadow:5px 5px 0 var(--pink)}
+.idv-tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;color:var(--rose)}
+.idv-o{font-size:24px;line-height:1.2;font-weight:700;color:#5c1a3b}
+.idv-pt{margin-top:6px;font-size:16px;color:var(--rose)}
+.idv-day .btn{background:#fff;color:var(--rose);border-color:var(--rose);box-shadow:2px 2px 0 var(--pink)}
+.idv-day .btn-ghost{background:transparent;box-shadow:none}
+
+.idv-h{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin:22px 0 12px;display:flex;align-items:center;gap:8px}
+.idv-h::before{content:"✦";color:var(--hot)}
+
+/* jogos */
+.idv-games{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-right:5px}
+.idv-game{display:flex;flex-direction:column;gap:5px;align-items:flex-start;text-align:left;min-height:104px;padding:14px 12px;background:var(--panel);border:3px solid var(--pink);box-shadow:4px 4px 0 var(--deep)}
+.idv-game:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--deep)}
+.idv-ge{font-size:30px;line-height:1}
+.idv-game b{font-size:16px;color:var(--pink2)}
+.idv-game small{font-size:12px;color:var(--dim)}
+.idv-game.g-blitz{border-color:var(--hot)}.idv-game.g-fale{border-color:var(--a)}
+
+/* temas */
+.idv-units{display:grid;gap:12px;margin-right:5px}
+.idv-unit{display:flex;align-items:center;gap:12px;text-align:left;min-height:68px;padding:10px 12px;background:var(--panel);border:3px solid var(--line);border-left:8px solid hsl(var(--h) 85% 72%);box-shadow:3px 3px 0 var(--deep)}
+.idv-unit:active{transform:translate(3px,3px);box-shadow:none}
+.idv-ue{font-size:28px;line-height:1;flex:none}
+.idv-ut{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.idv-ut b{font-size:16px;line-height:1.2;color:var(--pink2)}
+.idv-ut small{font-size:12px;color:var(--dim)}
+.idv-go{font-size:26px;color:var(--pink)}
+
+/* cabeçalho de unidade */
+.idv-unit-head{padding:16px;margin:8px 5px 14px 0;background:var(--panel);border:3px solid hsl(var(--h) 85% 72%);box-shadow:5px 5px 0 var(--deep)}
+.idv-unit-head .em{font-size:40px;line-height:1}
+.idv-unit-head h2{font-size:22px;line-height:1.15;margin:8px 0 6px;color:var(--pink2)}
+.idv-unit-head p{font-size:15px;line-height:1.45;color:var(--dim)}
+.idv-train{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px;margin-top:14px}
+.idv-train button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px;padding:8px 4px;border:2px solid var(--line);background:var(--black);font-size:12px;color:var(--pink2)}
+.idv-train button span{font-size:22px;line-height:1}
+
+.mr-tabs{display:flex;gap:6px;overflow-x:auto;margin:0 5px 14px 0;padding-bottom:4px;scrollbar-width:none}
+.mr-tabs::-webkit-scrollbar{display:none}
+.mr-tabs button{flex:none;min-height:40px;padding:8px 12px;border:3px solid var(--line);background:var(--black);font-size:14px;color:var(--dim)}
+.mr-tabs button[aria-pressed="true"]{border-color:var(--pink);background:var(--pink);color:var(--black)}
+
+/* frases */
+.idi-fr{display:grid;gap:12px;margin:0 5px 16px 0}
+.idi-fr li{padding:12px 14px;background:var(--panel);border:3px solid var(--line);box-shadow:3px 3px 0 var(--deep)}
+.idi-fr li.seen{border-color:var(--pink)}
+.idi-fr-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.idi-orig{font-size:19px;line-height:1.25;color:var(--pink2);font-weight:600}
+.idi-pt{margin-top:4px;font-size:15px}
+.idi-fr .small{margin-top:6px}
+.idi-say{flex:none;width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--pink);background:var(--panel2);font-size:18px;box-shadow:2px 2px 0 var(--deep)}
+.idi-say:active{transform:translate(2px,2px);box-shadow:none}
+.idi-rg p,.idi-df p{font-size:15px}
+.sf-q{font-size:20px;line-height:1.3;margin:6px 0 14px;color:var(--pink2)}
+.ev-opts{display:grid;gap:10px}
+.ev-opt,.idg-opt{min-height:50px;padding:10px 12px;text-align:left;font-size:16px;line-height:1.25;background:var(--black);border:3px solid var(--line);color:var(--ink)}
+.ev-opt:active:not(:disabled),.idg-opt:active:not(:disabled){border-color:var(--pink)}
+.ev-opt.right,.idg-opt.right{border-color:#7dff9a;background:#12301c;opacity:1}
+.ev-opt.wrong,.idg-opt.wrong{border-color:#ff6b7a;background:#3a131a;opacity:1}
+.fb{margin-top:12px;font-size:15px;line-height:1.4}.fb.ok{color:#7dff9a}.fb.no{color:#ff9aa4}
+.rc-big{font-size:24px;line-height:1.25;color:var(--pink2);margin:10px 0}
+.idi-card-rev .idi-orig{display:block;margin-top:10px;font-size:22px}
+
+/* jogo rodando */
+.idg-run,.idg-end,.idg-ph-wrap{padding-top:10px}
+.idg-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.idg-ti{flex:1;font-size:17px;color:var(--pink2)}
+.idg-sc{font-size:15px;color:#7dff9a}
+.idg-dots{display:flex;gap:5px;margin-bottom:14px}
+.idg-dots i{flex:1;height:10px;background:var(--black);border:2px solid var(--line)}
+.idg-dots i.ok{background:#7dff9a;border-color:#7dff9a}.idg-dots i.no{background:#ff6b7a;border-color:#ff6b7a}.idg-dots i.now{border-color:var(--pink);background:var(--panel2)}
+.idg-time{height:10px;border:2px solid var(--line);background:var(--black);margin-bottom:14px}
+.idg-time i{display:block;height:100%;background:var(--hot);transition:width .1s linear}
+.idg-card{padding:16px;margin:0 5px 14px 0;background:var(--panel);border:3px solid var(--pink);box-shadow:5px 5px 0 var(--deep)}
+.idg-lab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--a);margin-bottom:10px}
+.idg-big{font-size:26px;line-height:1.2;color:var(--pink2);margin-bottom:16px}
+.idg-big.sm{font-size:22px}
+.idg-pt{font-size:15px;color:var(--dim);margin:0 0 12px}
+.idg-gap{display:inline-block;min-width:80px;border-bottom:3px dashed var(--hot);text-align:center;color:var(--hot);margin:0 4px}
+.idg-opts{display:grid;gap:10px}.idg-opts.two{grid-template-columns:1fr 1fr}
+.idg-play{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;min-height:96px;margin-bottom:14px;background:var(--panel2);border:3px solid var(--hot);box-shadow:4px 4px 0 var(--deep)}
+.idg-play span{font-size:38px;line-height:1}.idg-play small{color:var(--dim);font-size:13px}
+.idg-line{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;padding:10px;margin-bottom:12px;background:var(--black);border:3px dashed var(--line);align-content:flex-start}
+.idg-ph{color:var(--dim);font-size:14px;align-self:center}
+.idg-bank{display:flex;flex-wrap:wrap;gap:8px}
+.idg-tok{min-height:44px;padding:8px 14px;font-size:17px;background:var(--panel2);border:3px solid var(--pink);box-shadow:2px 2px 0 var(--deep)}
+.idg-tok.on{background:var(--pink);color:var(--black)}
+.idg-tok:disabled{opacity:.25}
+.idg-mic{display:block;width:100%;min-height:64px;margin:6px 0 10px;font-size:19px;background:var(--hot);color:var(--black);border:3px solid var(--pink2);box-shadow:4px 4px 0 var(--deep)}
+.idg-mic.on{animation:hb 1s infinite}
+.idg-fb{padding:14px;margin:0 5px 14px 0;border:3px solid;display:grid;gap:6px}
+.idg-fb.ok{border-color:#7dff9a;background:#12301c}.idg-fb.no{border-color:#ff6b7a;background:#3a131a}
+.idg-fb b{font-size:18px}
+.idg-ans{display:flex;align-items:center;gap:10px;font-size:19px;color:var(--pink2)}
+.idg-fb small{color:var(--dim);line-height:1.4}
+.idg-fb .btn{justify-self:start;margin-top:6px}
+
+/* fim e fases */
+.idg-end{text-align:center}
+.idg-stars{display:flex;justify-content:center;gap:10px;margin:14px 0 10px}
+.idg-stars span{font-size:54px;line-height:1;color:var(--line)}
+.idg-stars span.on{color:#ffd24a;text-shadow:3px 3px 0 var(--deep);animation:pop .5s both}
+.idg-stars span:nth-child(2).on{animation-delay:.15s}.idg-stars span:nth-child(3).on{animation-delay:.3s}
+@keyframes pop{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.idg-h{font-size:28px;color:var(--pink2);text-shadow:3px 3px 0 var(--deep)}
+.idg-sub{color:var(--dim);margin-top:6px}
+.idg-acts{justify-content:center}
+.idg-rev-h{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin:24px 0 10px;text-align:left}
+.idg-rev{display:grid;gap:8px;text-align:left;margin-right:5px}
+.idg-rev li{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--panel);border:2px solid var(--line)}
+.idg-rev li>div{flex:1;min-width:0}.idg-rev b{display:block;font-size:15px;color:var(--pink2)}.idg-rev small{color:var(--dim)}
+.idg-mk{width:26px;font-size:20px;text-align:center}.idg-rev li.ok .idg-mk{color:#7dff9a}.idg-rev li.no .idg-mk{color:#ff6b7a}
+.idg-rev .idi-say{width:38px;height:38px}
+.idg-fases{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 5px 0 0}
+.idg-f{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;aspect-ratio:1;background:var(--panel);border:3px solid var(--line);box-shadow:3px 3px 0 var(--deep)}
+.idg-f b{font-size:20px;color:var(--pink2)}.idg-f span{font-size:12px;color:#ffd24a;letter-spacing:1px}
+.idg-f.s1,.idg-f.s2,.idg-f.s3{border-color:var(--pink)}.idg-f.s3{background:var(--panel2)}
+.idg-f.cur{border-color:var(--hot);animation:hb 1.6s infinite}
+.idg-f:active{transform:translate(3px,3px);box-shadow:none}
+.idg-conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.idg-conf span{position:absolute;top:-30px;animation:fall 2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.2}}
+
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--pink);color:var(--black);padding:10px 16px;border:3px solid var(--pink2);box-shadow:3px 3px 0 var(--deep);transition:.2s;z-index:60;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-l="en">
+<div class="wrap">
+  <header class="top">
+    <a aria-label='Voltar pros espaços' class='back' href='/#espacos'>‹ espaços</a>
+    <h1 class="brand">habla 🌎<small>inglês e espanhol do jeito que se fala</small></h1>
+  </header>
+  <main id="habla"></main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ===== habla · base (estado, voz, sincronização com a conta do BeLe) ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hash=s=>{let h=2166136261;s=String(s);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+function gxRng(seed){let a=hash(String(seed))||1;return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+const gPick=(r,a)=>a[Math.floor(r()*a.length)];
+function gShuffle(r,a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let _tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('on'),2600)}
+
+const SUPABASE_URL="https://nmtqcsfwpfdtodrffsau.supabase.co";
+const SUPABASE_KEY="sb_publishable_HNT6ItiCrmmjmxoVpKanJA_QP7yMsYn";
+const LS='bele-habla-v1';
+const state={idiomas:null};
+let sb=null,uid=null,_st=0,_dirty=false;
+try{state.idiomas=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
+try{if(window.supabase) sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true}})}catch(e){}
+
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(state.idiomas))}catch(e){}}
+async function pushRemote(){if(!sb||!uid||!_dirty) return;_dirty=false;try{await sb.from('games').upsert({id:'habla_'+uid,state:state.idiomas,updated_at:new Date().toISOString()})}catch(e){}}
+function save(){saveLocal();_dirty=true;clearTimeout(_st);_st=setTimeout(pushRemote,900)}
+const saveSoon=save;
+addEventListener('pagehide',()=>{saveLocal();pushRemote()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){saveLocal();pushRemote()}});
+
+/* junta o progresso do aparelho com o da conta: vale o que tem mais xp, e frases/fases nunca se perdem */
+function mergeProgress(a,b){
+  if(!a) return b;if(!b) return a;
+  const aWins=(a.xp||0)>=(b.xp||0);const m=JSON.parse(JSON.stringify(aWins?a:b)),o=aWins?b:a;
+  m.g=m.g||{};Object.entries(o.g||{}).forEach(([k,v])=>{m.g[k]=Math.max(m.g[k]||0,v)});
+  m.days=Object.assign({},o.days||{},m.days||{});
+  m.quiz=m.quiz||{};Object.entries(o.quiz||{}).forEach(([k,v])=>{m.quiz[k]=Math.max(m.quiz[k]||0,v)});
+  m.seen=m.seen||{};Object.entries(o.seen||{}).forEach(([k,v])=>{m.seen[k]=Object.assign({},v,m.seen[k]||{})});
+  return m}
+(async function(){
+  if(!sb) return;
+  try{
+    const {data}=await sb.auth.getSession();const s=data&&data.session;if(!s) return;uid=s.user.id;
+    const r=await sb.from('games').select('state').eq('id','habla_'+uid).maybeSingle();
+    const remote=r&&r.data&&r.data.state;
+    if(remote){state.idiomas=mergeProgress(state.idiomas,remote);saveLocal();_dirty=true;pushRemote();if(typeof idiRe==='function'&&!IDG.scr) idiRe()}
+    else if(state.idiomas){_dirty=true;pushRemote()}
+  }catch(e){}
+})();
+
+function ensureIdi(){const I=state.idiomas&&typeof state.idiomas==='object'?state.idiomas:(state.idiomas={});['seen','quiz','gen','chat'].forEach(k=>{if(!I[k]||typeof I[k]!=='object') I[k]={}});return I}
+
+const IDI={en:{n:'Inglês',voz:'en-US',units:[
+ {id:'en1',t:'Puxar papo e responder sem travar',lead:'Small talk: as frases curtas que abrem qualquer conversa, e as respostas que nativos usam no automático.',
+  fr:[['Hey, what\'s up?','E aí, beleza?','Informal. A resposta mais comum não é contar a vida: "Not much, you?" (nada demais, e você?).'],['How\'s it going?','Como tá indo?','Neutro, serve pra quase tudo. Resposta natural: "Pretty good!" ou "Can\'t complain."'],['Long time no see!','Quanto tempo!','Pra quem você não vê faz tempo. Informal e carinhoso.'],['What have you been up to?','O que você tem feito?','Pede novidades. Responda com o que anda fazendo: "Just working a lot, playing some gigs."'],['Nice to meet you. / Good to see you.','Prazer em conhecer. / Bom te ver.','"Meet" só na primeira vez. Depois é "good to see you".'],['I\'m good, thanks. You?','Tô bem, valeu. E você?','"I\'m good" é o mais natural no dia a dia; "I\'m fine" pode soar seco.'],['Same here.','Eu também / Igualmente.','Concorda com o que a pessoa disse sobre si.'],['Gotta go, talk to you later!','Tenho que ir, a gente se fala!','"Gotta" = got to. Muito comum na fala.'],['Catch you later.','Até mais.','Bem casual.'],['Take care!','Se cuida!','Despedida carinhosa, serve pra qualquer pessoa.']],
+  rg:[['"How are you?" quase nunca é uma pergunta de verdade','Em inglês americano, "how are you?" muitas vezes é só um cumprimento. A resposta esperada é curta e positiva ("good, you?"). Contar problemas vem só se a pessoa perguntar de novo, com interesse.'],['Devolva a pergunta','O padrão é responder e devolver: "Pretty good, how about you?". Não devolver soa frio.'],['Contrações são o normal','I am → I\'m, you are → you\'re, do not → don\'t. Falar tudo por extenso soa formal ou irritado ("I do not want that").']],
+  df:[['Estados Unidos × Reino Unido','No Reino Unido, "you alright?" é cumprimento ("tudo certo?"), não preocupação. Responda "yeah, you?".'],['Formal × informal','Em e-mail de trabalho: "Hi Anna, I hope you\'re doing well." Com amigas: "heyy, what\'s up".']],
+  qz:[['Um colega diz "How\'s it going?" no corredor. A resposta mais natural é…',['Pretty good, you?','I am very well, thank you very much, and how about you?','Going where?'],0,'Curta e devolvendo a pergunta.'],['"What have you been up to?" pergunta…',['Onde você mora','O que você tem feito ultimamente','Se você subiu algo'],1,'Pede novidades.'],['"Nice to meet you" se usa…',['Toda vez que encontra alguém','Só na primeira vez que conhece a pessoa','Só no trabalho'],1,'Depois é "good to see you".']]},
+ {id:'en2',t:'Gírias e expressões do dia a dia (EUA)',lead:'O que você escuta em séries, TikTok e conversas, com o sentido real.',
+  fr:[['I\'m down.','Tô dentro / Topo.','Aceitar um convite: "Wanna grab coffee?" "I\'m down."'],['No way!','Não acredito! / De jeito nenhum!','Surpresa ou recusa, depende do tom.'],['That\'s sick!','Que irado!','Positivo, apesar de "sick" ser "doente".'],['I\'m beat.','Tô morta de cansada.','Cansaço extremo.'],['It\'s a vibe.','Tá uma vibe boa.','Ambiente, música ou momento gostoso.'],['Low-key…','Meio que…, discretamente…','"I low-key love this song" = eu meio que amo essa música (sem admitir muito).'],['My bad.','Foi mal.','Pedido de desculpas leve.'],['For real?','Sério?','Surpresa. Também "fr" na escrita.'],['Hang out','Sair, ficar junto','"Let\'s hang out this weekend."'],['Bail','Furar, cancelar em cima da hora','"She bailed on us again."']],
+  rg:[['Gíria tem prazo de validade','Algumas expressões envelhecem rápido. "Cool" e "awesome" são seguras em qualquer idade; gírias de internet mudam a cada poucos anos.'],['O tom muda tudo','"No way" alegre = não acredito; "no way" sério = de jeito nenhum. Em inglês a entonação carrega muito sentido.'],['Wanna, gonna, gotta','want to → wanna, going to → gonna, got to → gotta. Na fala é normal; na escrita formal, evite.']],
+  df:[['EUA × Reino Unido','EUA: "awesome", "dude". Reino Unido: "brilliant", "mate", "cheers" (que também quer dizer obrigada).'],['Geração Z na internet','"It\'s giving…" (tem cara de…), "slay" (arrasou), "no cap" (sem mentira). Use com cuidado: em contexto profissional soa forçado.']],
+  qz:[['"Wanna come to my gig?" "I\'m down." Isso significa…',['Tô triste','Topo / tô dentro','Tô no andar de baixo'],1,'"I\'m down" = aceito.'],['"She bailed on us" quer dizer que ela…',['Pagou a conta','Furou com a gente','Dançou muito'],1,'Bail = furar.'],['"I\'m beat" significa…',['Tô animada','Tô exausta','Ganhei'],1,'Cansaço.']]},
+ {id:'en3',t:'Phrasal verbs que você mais vai ouvir',lead:'Verbo + partícula que muda o sentido. São o coração do inglês falado.',
+  fr:[['Figure out','Descobrir, entender, resolver','"I\'ll figure it out." (eu dou um jeito)'],['Come up with','Inventar, ter a ideia de','"She came up with a great riff."'],['Give up','Desistir','"Don\'t give up on that song."'],['Pick up','Pegar, buscar; aprender de ouvido','"I picked up the beat by ear."'],['Turn up / turn down','Aumentar / abaixar (o som); recusar','"Turn it up!" / "She turned down the offer."'],['Run out of','Ficar sem','"We ran out of time."'],['Look forward to','Estar ansiosa (no bom sentido) por','"I\'m looking forward to the show."'],['Show up','Aparecer, comparecer','"Only five students showed up."'],['Set up','Montar, configurar','"Let me set up the drums."'],['Hang on','Espera aí','"Hang on a sec."']],
+  rg:[['Separáveis e inseparáveis','Alguns aceitam o objeto no meio: "turn the volume up" ou "turn up the volume". Com pronome, o pronome vai no meio: "turn it up" (nunca "turn up it").'],['Look forward to + ing','Depois de "look forward to" vem verbo com -ing: "I\'m looking forward to seeing you".'],['Aprenda em frases, não em listas','O sentido muda com o contexto. Guarde frases inteiras que você usaria.']],
+  df:[['Formal × informal','"Give up" é natural; "abandon" ou "quit" mudam o tom. "Figure out" é falado; "determine" é formal.'],['Britânico','"Sort out" (resolver) aparece muito mais no Reino Unido.']],
+  qz:[['"Turn up it" está…',['Certo','Errado: o certo é "turn it up"','Certo só no Reino Unido'],1,'Pronome vai no meio.'],['"We ran out of coffee" significa…',['Corremos pra comprar café','Ficamos sem café','Derramamos café'],1,'Run out of = ficar sem.'],['"I\'m looking forward to ___ you."',['see','seeing','saw'],1,'Depois de "to" aqui vem -ing.']]},
+ {id:'en4',t:'Pedir, recusar e combinar com jeito',lead:'Como ser educada e direta ao mesmo tempo: o tom certo pra alunos, clientes e amigas.',
+  fr:[['Could you…?','Você poderia…?','Pedido educado: "Could you send me the file?"'],['Would you mind…?','Você se importaria de…?','Seguido de -ing: "Would you mind closing the door?" Resposta "not at all" = pode, sim.'],['I\'d rather…','Eu prefiro…','"I\'d rather stay in tonight."'],['I\'m afraid I can\'t.','Infelizmente não consigo.','Recusa educada, sem medo nenhum no sentido.'],['Let me get back to you.','Te dou um retorno.','Ganhar tempo antes de decidir.'],['Does Friday work for you?','Sexta funciona pra você?','Marcar horário.'],['Sounds good!','Fechado! / Parece ótimo.','Aceitar um combinado.'],['No worries.','Sem problema / imagina.','Resposta a desculpas ou agradecimento.'],['I was wondering if…','Eu queria saber se…','Pedido bem suave: "I was wondering if we could reschedule."'],['Just a heads-up…','Só um aviso…','"Just a heads-up, class starts at 7 today."']],
+  rg:[['Quanto mais distância, mais educado','Can you → Could you → Would you mind → I was wondering if. Escolha conforme a intimidade.'],['"Please" não salva tudo','Em inglês, a educação vem da estrutura ("could you…?"), não só do "please". Uma ordem com "please" ainda soa ordem.'],['Recusa com motivo curto','"I\'m afraid I can\'t, I have class that night." Motivo curto, sem se justificar demais.']],
+  df:[['EUA × Reino Unido','Britânicos tendem a ser ainda mais indiretos: "I might be wrong, but…" muitas vezes significa "você está errado".']],
+  qz:[['"Would you mind turning it down?" "Not at all." Isso quer dizer…',['Não vou abaixar','Pode deixar, abaixo sim','Não entendi'],1,'"Not at all" = não me importo.'],['A forma mais suave de pedir é…',['Send me the file.','Can you send me the file?','I was wondering if you could send me the file.'],2,'Quanto mais indireto, mais suave.']]},
+ {id:'en5',t:'Música, palco e sala de aula',lead:'O vocabulário que músicos usam de verdade em ensaio, show e aula.',
+  fr:[['Gig','Show, apresentação (geralmente paga)','"I\'ve got a gig on Saturday."'],['Jam / jam session','Tocar junto improvisando','"Wanna jam later?"'],['In the pocket','Tocando no groove, com tempo firme','Elogio clássico pra baterista.'],['Lay back / push','Tocar um pouco atrás / à frente do tempo','"Lay back a little on the snare."'],['Take it from the top','Do começo','No ensaio.'],['Count it in','Contar a entrada','"Count us in!"'],['Fill','Virada','"Nice fill before the chorus."'],['Groove','Levada, groove','"That groove is tight."'],['Tight','Bem ensaiado, preciso','"The band is tight."'],['Sight-read','Ler à primeira vista','"Can you sight-read drum charts?"']],
+  rg:[['Gig × concert','"Concert" costuma ser um show maior ou formal; "gig" é o trabalho de músico, de qualquer tamanho.'],['Elogios curtos','"That was tight!", "Killer groove!", "You nailed it!" (arrasou na execução).']],
+  df:[['Reino Unido','Britânicos usam "quaver" (colcheia) e "crotchet" (semínima); americanos usam "eighth note" e "quarter note".']],
+  qz:[['"Lay back on the snare" pede para…',['Tocar mais forte','Tocar um pouquinho atrás do tempo','Parar de tocar'],1,'Lay back = atrás.'],['Nos EUA, "quarter note" é…',['Semínima','Colcheia','Mínima'],0,'Quarter = um quarto da semibreve.']]},
+ {id:'en6',t:'Pronúncia e fala conectada',lead:'Por que você entende o texto e não entende a série: as palavras se juntam.',
+  fr:[['Whaddaya want?','What do you want?','Na fala rápida, "what do you" vira "whaddaya".'],['Gimme a sec.','Give me a second.','"Give me" → "gimme".'],['Lemme see.','Let me see.','"Let me" → "lemme".'],['Kinda / sorta','Kind of / sort of (meio que)','"I\'m kinda tired."'],['Dunno.','I don\'t know.','Bem informal.'],['Didja see that?','Did you see that?','"Did you" → "didja".'],['Wouldja help me?','Would you help me?','D + you vira som de "dj".'],['Gotcha.','Got you (entendi).','Também "peguei você" numa brincadeira.']],
+  rg:[['Palavras de conteúdo são fortes, palavras de função são fracas','Substantivos e verbos principais levam força; "to", "of", "and", "can" ficam fracos. "I can go" soa "I kən GO".'],['O "th"','Língua entre os dentes: "think" (sem voz) e "this" (com voz). Brasileiros tendem a trocar por "f", "t" ou "d"; é entendível, mas vale treinar.'],['O -ed do passado','Três sons: /t/ depois de som surdo (worked = workt), /d/ depois de som sonoro (played), /ɪd/ depois de t ou d (wanted, needed).']],
+  df:[['EUA × Reino Unido','"Water": nos EUA o t vira quase um d rápido ("wader"); no Reino Unido o t é mais marcado. O "r" no fim da palavra some no inglês britânico padrão (car = "cah").']],
+  qz:[['"Lemme see" é…',['Let me see','Lemon see','Leave me see'],0,'Let me → lemme.'],['O -ed de "wanted" soa como…',['/t/','/d/','/ɪd/'],2,'Depois de t ou d, soa /ɪd/.']]},
+ {id:'en7',t:'Erros clássicos de brasileiro',lead:'Falsos amigos e construções do português que escapam pro inglês.',
+  fr:[['Actually','Na verdade','NÃO é "atualmente" (que é currently / nowadays).'],['Pretend','Fingir','"Pretender" é "intend" ou "plan".'],['Push / pull','Empurrar / puxar','"Push" parece "puxe", mas é o contrário.'],['Library','Biblioteca','Livraria é "bookstore".'],['Parents','Pais (pai e mãe)','Parentes são "relatives".'],['Exquisite','Requintado, primoroso','Não é "esquisito" (weird).'],['I have 27 years → I\'m 27','Eu tenho 27 anos','Idade usa "to be".'],['I agree (não "I am agree")','Eu concordo','"Agree" já é verbo.'],['It depends on…','Depende de…','A preposição é "on", não "of".'],['Make a decision','Tomar uma decisão','Não é "take a decision" (comum no britânico formal, mas "make" é o padrão).']],
+  rg:[['Make × do','Make = criar, produzir (make music, make a mistake). Do = tarefas, atividades (do homework, do the dishes).'],['Sujeito sempre aparece','Em português dá pra dizer "está chovendo"; em inglês precisa de sujeito: "it\'s raining".']],
+  df:[['Cuidado com tradução literal','"Fazer sentido" é "make sense" (igual), mas "dar certo" é "work out", não "give right".']],
+  qz:[['"Atualmente eu dou aula" em inglês é…',['Actually I teach','Currently I teach','Actually I am teaching now'],1,'Actually = na verdade.'],['"Eu tenho 27 anos" é…',['I have 27 years','I\'m 27','I am with 27'],1,'Idade com to be.']]},
+ {id:'en8',t:'Redes sociais e internet',lead:'Como se escreve e se fala online: abreviações, tom e o que cada coisa sinaliza.',
+  fr:[['lol / lmao','rindo / morrendo de rir','"lmao" é mais forte.'],['tbh','to be honest (sinceramente)','"tbh I loved it."'],['ngl','not gonna lie (não vou mentir)','"ngl this beat slaps."'],['This slaps.','Isso é muito bom (música)','Gíria pra música boa.'],['It\'s giving…','Tá com cara de…','"It\'s giving 90s rock."'],['Iconic','Icônico','Elogio comum.'],['Link in bio','Link na bio','Clássico de post.'],['DM me','Me chama no direct','Também "slide into the DMs".'],['Main character energy','Energia de protagonista','Postura confiante.'],['Rent free','Não sai da cabeça','"That song lives rent free in my head."']],
+  rg:[['Letra minúscula e sem ponto = tom leve','Online, mensagem com ponto final no fim pode soar seca. "ok." parece mais frio que "ok".'],['Hashtag curta','Hashtags longas viram piada. Use poucas e claras.']],
+  df:[['Profissional × pessoal','Num post para alunos estrangeiros, misture: claro e simpático ("New drum lesson is up! Link in bio 🥁").']],
+  qz:[['"This beat slaps" quer dizer…',['A batida bate forte de raiva','A batida é muito boa','A batida está errada'],1,'Slaps = muito bom.'],['"ngl" significa…',['not gonna lie','never give love','no good luck'],0,'Não vou mentir.']]}]},
+ es:{n:'Espanhol',voz:'es-MX',units:[
+ {id:'es1',t:'Cumprimentos de verdade, país por país',lead:'Cada país cumprimenta de um jeito. Saber isso já te deixa muito mais natural.',
+  fr:[['¿Qué onda?','E aí? (México)','Informal. Resposta: "Nada, aquí. ¿Y tú?"'],['¿Qué tal?','Tudo bem? (geral)','Funciona em qualquer país.'],['¿Cómo andás?','Como você tá? (Argentina)','Repare o "andás": é o voseo.'],['¿Qué pasa? / ¿Qué hay?','E aí? (Espanha)','Bem comum entre jovens.'],['¿Qué más?','E aí? (Colômbia)','Muito usado na Colômbia.'],['¡Buenas!','Oi! (geral)','Curto pra "buenos días/tardes/noches".'],['Mucho gusto.','Prazer.','Ao conhecer alguém.'],['Nos vemos.','A gente se vê.','Despedida casual.'],['¡Chau! / ¡Chao!','Tchau!','"Chau" no Cone Sul, "chao" em outros lugares.'],['Cuídate.','Se cuida.','Despedida carinhosa.']],
+  rg:[['Beijo no rosto','Na Espanha é comum dar dois beijos; na América Latina, normalmente um. Em contexto profissional, aperto de mão.'],['Usted em situações formais','Em muitos países, use "usted" com pessoas mais velhas ou em atendimento até a pessoa te tratar por "tú".']],
+  df:[['Tú, vos e usted','"Tú" na maior parte; "vos" na Argentina, Uruguai, Paraguai e partes da América Central; "usted" pra formalidade (e na Colômbia até entre amigos, às vezes).']],
+  qz:[['"¿Cómo andás?" é típico de…',['México','Argentina','Espanha'],1,'Voseo rioplatense.'],['Um cumprimento que funciona em qualquer país é…',['¿Qué onda?','¿Qué tal?','¿Qué más?'],1,'Neutro.']]},
+ {id:'es2',t:'Falsos amigos do português',lead:'Palavras parecidas com sentido diferente: as que mais confundem brasileiros.',
+  fr:[['Embarazada','Grávida','NÃO é "embaraçada" (avergonzada).'],['Exquisito','Delicioso, requintado','Elogio! Esquisito é "raro".'],['Polvo','Pó, poeira','Polvo (animal) é "pulpo".'],['Oficina','Escritório','Oficina mecânica é "taller".'],['Borrar','Apagar','"Borra eso" = apaga isso.'],['Rato','Momento, instante','"Espérame un rato." O animal é "ratón".'],['Apellido','Sobrenome','Apelido é "apodo".'],['Cena','Jantar','Cena de filme é "escena".'],['Largo','Comprido','Largo em português é "ancho".'],['Salada / salado','Salada / salgado','"Está muy salado" = muito salgado.']],
+  rg:[['Na dúvida, descreva','Se não lembrar a palavra, descreva: "la cosa para borrar" (borracha = goma).'],['Os falsos amigos mais perigosos','"Embarazada" e "exquisito" geram as maiores confusões em conversas reais.']],
+  df:[['Varia por país','"Coger" é neutro na Espanha (pegar), mas vulgar em boa parte da América Latina. Na dúvida, use "tomar" ou "agarrar".']],
+  qz:[['"Estoy embarazada" significa…',['Estou envergonhada','Estou grávida','Estou cansada'],1,'Avergonzada = envergonhada.'],['"La cena está exquisita" é…',['Uma crítica','Um elogio: o jantar está delicioso','Uma pergunta'],1,'Exquisito = delicioso.'],['"Oficina" em espanhol é…',['Escritório','Garagem','Fábrica'],0,'Mecânica é "taller".']]},
+ {id:'es3',t:'Gírias por país',lead:'México, Argentina, Espanha e Caribe: as expressões que você escuta em música, série e conversa.',
+  fr:[['Güey / wey','Mano, cara (México)','"¿Qué onda, güey?" Muito informal.'],['¡Qué padre! / ¡Qué chido!','Que legal! (México)','Positivo.'],['¿Neta?','Sério? (México)','Também "la neta" = a verdade.'],['Che','Ei, cara (Argentina)','"Che, ¿venís?"'],['Re','Muito (Argentina)','"Está re bueno" = tá muito bom.'],['Laburo','Trabalho (Argentina)','"Tengo mucho laburo."'],['Tío / tía','Cara, mina (Espanha)','"Tía, ¡qué fuerte!"'],['Guay / mola','Legal / curto (Espanha)','"Me mola esta canción."'],['Vale','Ok, combinado (Espanha)','Onipresente na Espanha.'],['Pana / parcero','Amigo (Venezuela, Caribe / Colômbia)','"Mi pana" = meu amigo.'],['Janguear','Sair, curtir (Porto Rico)','Do inglês "hang out", muito presente no reggaeton.'],['Corillo','Turma, galera (Porto Rico)','"Con el corillo."']],
+  rg:[['Gíria regional pode soar estranha fora do lugar','Falar "güey" na Espanha soa mexicano; "vale" no México soa espanhol. Escolha uma variante principal e reconheça as outras.'],['Intensidade','"Re", "súper" e "muy" intensificam; "re" é bem argentino.']],
+  df:[['Reggaeton e Caribe','Muitas letras de reggaeton usam espanhol porto-riquenho: "janguear", "corillo", "brutal" (incrível), "bichote" (chefão). Algumas gírias de letra são de duplo sentido; vale perguntar o contexto antes de usar.']],
+  qz:[['"Me mola esta canción" é típico de…',['Espanha','México','Argentina'],0,'Mola = curto.'],['"Está re bueno" significa…',['Está bom de novo','Está muito bom','Está mais ou menos'],1,'Re = muito (Argentina).'],['"Vale" na Espanha quer dizer…',['Custa','Ok, combinado','Vale-presente'],1,'Concordância.']]},
+ {id:'es4',t:'Ser e estar, gostar e outros pegadinhas',lead:'As estruturas que mais escorregam quando a base é o português.',
+  fr:[['Me gusta la música.','Eu gosto de música.','O sujeito é a música: literalmente "a música me agrada".'],['Me gustan los tambores.','Eu gosto dos tambores.','Plural: "gustan".'],['¿Te gusta bailar?','Você gosta de dançar?','Com verbo, fica no singular.'],['Estoy cansada.','Estou cansada.','Estado: estar.'],['Soy profesora.','Sou professora.','Identidade, profissão: ser.'],['Está muy rico.','Está muito gostoso.','"Rico" com comida = gostoso.'],['Es muy rico.','Ele é muito rico (dinheiro).','Mesmo adjetivo, verbo diferente, sentido diferente.'],['Tengo que irme.','Tenho que ir.','"Tener que" = ter que.'],['Hace calor.','Está calor.','Clima usa "hacer".'],['Acabo de llegar.','Acabei de chegar.','"Acabar de" + infinitivo.']],
+  rg:[['Gustar funciona ao contrário','A coisa que agrada é o sujeito: "me gusta" (uma coisa), "me gustan" (várias). O mesmo vale para "encantar", "molestar", "doler" ("me duele la cabeza").'],['Ser × estar','Ser: identidade, origem, profissão, características. Estar: estado, lugar, resultado. Alguns adjetivos mudam de sentido: "ser listo" (inteligente) × "estar listo" (pronto).'],['Muy × mucho','"Muy" antes de adjetivo ou advérbio (muy bueno); "mucho" com substantivo ou verbo (mucho trabajo, te quiero mucho). Nunca "mucho bueno".']],
+  df:[['Português × espanhol','Em português dizemos "eu gosto de"; em espanhol não tem "de": "me gusta el café".']],
+  qz:[['"Eu gosto dos discos" é…',['Me gusta los discos','Me gustan los discos','Yo gusto de los discos'],1,'Plural: gustan.'],['"Estoy lista" significa…',['Sou inteligente','Estou pronta','Estou na lista'],1,'Estar listo = pronto.'],['Qual está certo?',['Mucho bueno','Muy bueno','Mucho buena'],1,'Muy antes de adjetivo.']]},
+ {id:'es5',t:'Passado: Espanha × América',lead:'"He comido" ou "comí"? Depende de onde você está.',
+  fr:[['Hoy he ensayado mucho.','Hoje ensaiei muito. (Espanha)','Na Espanha, ações de hoje usam o pretérito perfecto (he + particípio).'],['Hoy ensayé mucho.','Hoje ensaiei muito. (América)','Na maior parte da América Latina, usa-se o indefinido.'],['Ayer toqué en un bar.','Ontem toquei num bar.','"Ayer" pede o indefinido em todo lugar.'],['¿Alguna vez has ido a México?','Você já foi ao México?','Experiência de vida: perfecto é comum em todo lugar.'],['Antes tocaba todos los días.','Antes eu tocava todo dia.','Imperfeito: hábito no passado.'],['Estaba cansada cuando llegaste.','Eu estava cansada quando você chegou.','Imperfeito descreve o fundo; indefinido, o fato.']],
+  rg:[['Três passados principais','Indefinido (toqué) = fato concluído; imperfecto (tocaba) = hábito ou descrição; perfecto (he tocado) = passado ligado ao presente (muito usado na Espanha).'],['Irregulares que aparecem sempre','Fui (fui/ser e ir!), tuve, hice, dije, estuve, pude, puse, vine, quise.']],
+  df:[['Uso real','Na Espanha: "Hoy he ido al gimnasio." No México: "Hoy fui al gimnasio." As duas estão certas na sua região.']],
+  qz:[['Na Espanha, "hoje eu toquei" costuma ser…',['Hoy toqué','Hoy he tocado','Hoy tocaba'],1,'Perfecto para hoje.'],['"Fui" pode ser passado de…',['Ir e ser','Só ir','Só ser'],0,'Mesma forma.']]},
+ {id:'es6',t:'Música, reggaeton e festa',lead:'O vocabulário do palco, do estúdio e da pista.',
+  fr:[['Perreo','Dança do reggaeton','"Vamos a perrear."'],['Dembow','O ritmo base do reggaeton','Nome que veio de uma música jamaicana dos anos 1990.'],['Colabo / feat','Parceria','"Sacó una colabo con…"'],['Tiraera','Música de diss, provocação entre artistas','Comum no reggaeton e no trap latino.'],['Flow','Jeito de cantar, ritmo da voz','"Tiene un flow brutal."'],['Ensayo','Ensaio','"Tenemos ensayo a las ocho."'],['Batería / baterista','Bateria / baterista','Igual ao português.'],['Toque / show / concierto','Show','"Toque" é comum entre músicos; "concierto" mais formal.'],['Estar en la zona','Estar concentrada, no flow','Bom pra performance.'],['¡Qué rola tan buena!','Que música boa! (México)','"Rola" = música no México.']],
+  rg:[['Muitos termos vêm do inglês','Flow, feat, beat, trap: no espanhol musical, emprestar do inglês é normal.'],['Duplo sentido','Letras de reggaeton são cheias de duplo sentido. Pra usar uma expressão na vida real, confira o contexto antes.']],
+  df:[['Por país','"Rola" (México), "tema" (Espanha e Argentina, pra música), "canción" (geral).']],
+  qz:[['"Tiraera" é…',['Uma música de diss','Um instrumento','Uma dança'],0,'Provocação musical.'],['No México, "rola" pode significar…',['Música','Roda','Pressa'],0,'Rola = canção.']]},
+ {id:'es7',t:'Pronúncia: o que muda de país pra país',lead:'Com esses padrões você entende sotaques diferentes.',
+  fr:[['Calle','Rua','Na Argentina e no Uruguai soa "cashe" (yeísmo rehilado).'],['Gracias','Obrigada','Na maior parte da Espanha, "c" antes de e/i soa como o "th" do inglês ("grathias").'],['Perro / pero','Cachorro / mas','O "rr" vibrado muda a palavra. "Pero" tem um toque só.'],['Jamón','Presunto','O "j" soa como um "r" forte do português do Rio, raspado na garganta.'],['Llamar','Chamar','"ll" soa como "i" na maioria dos lugares, "sh" no Rio da Prata.'],['Vos sabés','Você sabe (voseo)','Acento na última sílaba.']],
+  rg:[['Vogais puras','O espanhol tem só cinco vogais e não "abre" o e/o como o português. "Señor" não tem som de "ó".'],['O "s" final','No Caribe e em partes da Espanha e Argentina, o "s" final enfraquece: "¿cómo estás?" vira "¿cómo ehtáh?".']],
+  df:[['Seseo × distinção','Na América Latina, "casa" e "caza" soam iguais; na maior parte da Espanha, não.']],
+  qz:[['Na Argentina, "calle" soa como…',['caie','cashe','calhe'],1,'Yeísmo rehilado.'],['"Pero" e "perro"…',['Soam igual','Mudam de sentido pelo "r"','São a mesma palavra'],1,'Um toque × vibrante.']]},
+ {id:'es8',t:'Pedir, combinar e soar simpática',lead:'Frases prontas pro dia a dia, com o registro certo.',
+  fr:[['¿Me pasás la sal?','Me passa o sal? (Argentina)','Na maioria dos lugares: "¿Me pasas la sal?"'],['¿Te parece si…?','Que tal se…?','"¿Te parece si ensayamos el jueves?"'],['¡Dale!','Bora! / Beleza! (Cone Sul, Caribe)','Concordar com animação.'],['Vale, perfecto.','Ok, perfeito. (Espanha)','Confirmar.'],['¿Me regalas un café?','Me vê um café? (Colômbia)','"Regalar" aqui é pedir com gentileza, não ganhar de graça.'],['Disculpa, ¿me ayudas?','Desculpa, me ajuda?','Abordar alguém.'],['No te preocupes.','Não se preocupe.','Resposta a desculpas.'],['Te aviso.','Te aviso / te dou um retorno.','Ganhar tempo.'],['Qué pena…','Que vergonha / que pena','Na Colômbia é "que vergonha"; em outros lugares, "que pena".'],['¡Buen provecho!','Bom apetite!','Dito ao ver alguém comendo.']],
+  rg:[['Condicional suaviza','"¿Podrías…?" (você poderia) é mais suave que "¿Puedes…?".'],['Diminutivos são carinho','"Un cafecito", "ahorita" (México: já já, ou daqui a pouco… depende!).']],
+  df:[['"Ahorita"','No México pode ser "agora mesmo" ou "daqui a pouco, talvez". Pergunte se for importante.']],
+  qz:[['"¿Te parece si nos vemos el sábado?" é…',['Uma ordem','Uma proposta educada','Uma reclamação'],1,'Que tal se…'],['"¡Dale!" significa…',['Me dá','Bora, combinado','Dói'],1,'Concordar.']]}]}};
+const IDX={lang:'en',unit:null,tab:'frases',qi:0,qp:null,qs:0,busy:false,err:'',chat:false};
+function idiUnits(lang){const I=ensureIdi();return IDI[lang].units.concat((I.gen[lang]||[]))}
+function idiSpeak(t,lang,voz){try{if(!('speechSynthesis' in window)){toast('Este navegador não fala em voz alta.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').split('/')[0]);u.lang=voz||IDI[lang].voz;u.rate=.92;speechSynthesis.speak(u)}catch(e){}}
+const IDG={scr:null,mode:null,f:1,unit:null,q:[],i:0,ok:0,res:[],pick:null,built:[],fb:null,tl:0,tleft:0,timer:0,nt:0,stars:0,heard:'',listening:false,xp:0,rec:null};
+const IDG_NF=20;
+const IDG_MODES=[['choose','🎯','Qual é?','Veja em português e ache a frase certa.'],['listen','👂','Ouça e acerte','Escute e escolha o que significa.'],['build','🧩','Monte a frase','Toque nas palavras na ordem certa.'],['cloze','✏️','Complete','Falta uma palavra na frase.'],['blitz','⚡','Relâmpago','Tudo misturado, contra o relógio.'],['fale','🎤','Fale','Você fala, o app confere.']];
+const IDG_EMO={en:['👋','🔥','🧩','🙏','🎸','🗣️','🇧🇷','📱'],es:['🌎','🪤','🔥','🧠','⏪','🎤','🔊','🤝']};
+const IDG_FLAG={en:'🇺🇸',es:'🇪🇸'};
+const IDG_SAY={en:'inglês',es:'espanhol'};
+const IDG_LV=[[0,'Calouro 🐣'],[60,'Papo reto 💬'],[180,'Fala solta 🌊'],[400,'Sem travar 🔥'],[800,'Quase nativa 😎'],[1500,'Poliglota pirada 🌍']];
+const IDG_TAG_OLD={en:['bora falar inglês sem travar?','today we speak like natives 😎','seu inglês, mas com ginga 🥁','vamos soltar essa língua?'],es:['¡vamos a hablar español! 💃','bora soltar o espanhol sem medo?','hola, hola, ¿qué tal? ☀️','seu espanhol, mas com swing 🥁']};
+const IDG_WIN=['arrasou! 💗','é isso, amor! 🔥','mandou muito bem! ✨','que fase linda! 🎉','assim que se faz! 💪'];
+const IDG_LOSE=['quase! bora de novo 💪','errar faz parte, tenta outra vez 🌱','essa foi por pouco 😅','o ouvido tá aquecendo, repete! 🎧'];
+const IDG_OK=['boa! ✨','isso! 🔥','perfeito! 🎯','mandou bem! 👏','acertou! 💗'];
+const IDG_SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function idiDay(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function idgMark(){const I=ensureIdi();I.days=I.days||{};I.days[idiDay(new Date())]=1;save()}
+function idgStreak(){const I=ensureIdi(),D=I.days||{};let d=new Date(),n=0;if(!D[idiDay(d)]) d.setDate(d.getDate()-1);while(D[idiDay(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function idgLevel(){const xp=(ensureIdi().xp)||0;let k=0;IDG_LV.forEach((l,i)=>{if(xp>=l[0]) k=i});const nx=IDG_LV[k+1];return {n:k+1,name:IDG_LV[k][1],xp,from:IDG_LV[k][0],to:nx?nx[0]:null,pct:nx?Math.round((xp-IDG_LV[k][0])/(nx[0]-IDG_LV[k][0])*100):100}}
+function idgClean(s){return String(s||'').split(' / ')[0].replace(/\s*\([^)]*\)/g,'').trim()}
+function idgNorm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9ñ\s']/g,' ').replace(/\s+/g,' ').trim()}
+function idgPool(lang,unit){const out=[];idiUnits(lang).forEach(u=>{if(unit&&u.id!==unit) return;u.fr.forEach(f=>{const o=idgClean(f[0]),pt=idgClean(f[1]);if(o&&pt) out.push({o,pt,n:f[2]||'',u:u.id,w:o.split(/\s+/).length})})});return out}
+function idgSel(lang,mode,f,unit,N){let P=idgPool(lang,unit);const r=gxRng('idg|'+lang+'|'+mode+'|'+f+'|'+(unit?Date.now():'x'));
+  if(mode==='build'){let P3=P.filter(p=>p.w>=3);if(P3.length<4) P3=P.filter(p=>p.w>=2);if(P3.length) P=P3}if(mode==='fale'){const P2=P.filter(p=>p.w>=2);if(P2.length) P=P2}
+  if(unit) return gShuffle(r,P).slice(0,N);
+  P=P.slice().sort((a,b)=>(a.w-b.w)||(a.o.length-b.o.length));const len=P.length,c=((f-1)/(IDG_NF-1))*(len-1),rad=Math.max(10,Math.round(len*.2));
+  let W=P.filter((p,i)=>Math.abs(i-c)<=rad);if(W.length<N) W=P.slice().sort((a,b)=>Math.abs(P.indexOf(a)-c)-Math.abs(P.indexOf(b)-c)).slice(0,N+4);return gShuffle(r,W).slice(0,N)}
+function idgOthers(all,cur,key,r,k,f){let c=all.filter(p=>p[key]!==cur[key]);c=gShuffle(r,c).sort((a,b)=>Math.abs(a.w-cur.w)-Math.abs(b.w-cur.w)+(f>10?0:(r()-.5)*3));const out=[],seen=new Set([cur[key]]);for(const p of c){if(seen.has(p[key])) continue;seen.add(p[key]);out.push(p[key]);if(out.length>=k) break}return out}
+function idgMakeQ(lang,type,cur,all,r,f){
+  if(type==='choose'){const opts=gShuffle(r,[cur.o].concat(idgOthers(all,cur,'o',r,3,f)));return {t:'choose',p:cur,show:cur.pt,opts,ans:opts.indexOf(cur.o)}}
+  if(type==='listen'){const opts=gShuffle(r,[cur.pt].concat(idgOthers(all,cur,'pt',r,3,f)));return {t:'listen',p:cur,opts,ans:opts.indexOf(cur.pt)}}
+  if(type==='build'){const words=cur.o.split(/\s+/);const ex=f>=8?(f>=14?2:1):0;const extra=[];if(ex){const pool=gShuffle(r,all.filter(p=>p.o!==cur.o).flatMap(p=>p.o.split(/\s+/))).filter(w=>!words.includes(w)&&w.length>1);pool.slice(0,ex).forEach(w=>extra.push(w))}
+    const bank=gShuffle(r,words.concat(extra).map((w,i)=>({w,id:i})));return {t:'build',p:cur,words,bank}}
+  if(type==='cloze'){const toks=cur.o.split(/\s+/);let cand=toks.map((w,i)=>[w.replace(/[^\p{L}']/gu,''),i]).filter(x=>x[0].length>=4);if(!cand.length) cand=toks.map((w,i)=>[w.replace(/[^\p{L}']/gu,''),i]).filter(x=>x[0].length>=2);
+    const [word,idx]=gPick(r,cand);const others=gShuffle(r,all.flatMap(p=>p.o.split(/\s+/)).map(w=>w.replace(/[^\p{L}']/gu,''))).filter(w=>w&&w.toLowerCase()!==word.toLowerCase()&&Math.abs(w.length-word.length)<=2);const op=[];others.forEach(w=>{if(op.length<3&&!op.some(x=>x.toLowerCase()===w.toLowerCase())) op.push(w)});
+    const opts=gShuffle(r,[word].concat(op));const before=toks.slice(0,idx).join(' '),after=toks.slice(idx+1).join(' ');const pre=toks[idx].match(/^[^\p{L}']*/u)[0],post=toks[idx].match(/[^\p{L}']*$/u)[0];
+    return {t:'cloze',p:cur,word,opts,ans:opts.indexOf(word),before,after,pre,post}}
+  return {t:'fale',p:cur}}
+function idgStart(mode,f,unit){idgStop();const lang=IDX.lang;const N=mode==='blitz'?10:8;const sel=idgSel(lang,mode,f,unit,N);const all=idgPool(lang,null),r=gxRng('idgq|'+lang+'|'+mode+'|'+f+'|'+Date.now());
+  const hasTTS='speechSynthesis' in window;const types=['choose','listen','build','cloze'].filter(t=>t!=='listen'||hasTTS);
+  const q=sel.map((cur,i)=>{let t=mode;if(mode==='blitz'){t=types[i%types.length];if(t==='build'&&cur.w<3) t='choose'}if(t==='listen'&&!hasTTS) t='choose';return idgMakeQ(lang,t,cur,all,r,f)});
+  if(!q.length){toast('Poucas frases nessa unidade para jogar.');return}
+  Object.assign(IDG,{scr:'run',mode,f,unit:unit||null,q,i:0,ok:0,res:[],pick:null,built:[],fb:null,heard:'',listening:false,stars:0,xp:0});
+  if(!unit){const I=ensureIdi();I.last=I.last||{};I.last[lang]={mode,f};save()}
+  idgQInit();window.scrollTo(0,0);idiRe()}
+function idgStop(){clearInterval(IDG.timer);clearTimeout(IDG.nt);IDG.timer=0;try{if(IDG.rec) IDG.rec.abort()}catch(e){}IDG.rec=null;IDG.listening=false;try{speechSynthesis.cancel()}catch(e){}}
+function idgQInit(){clearInterval(IDG.timer);clearTimeout(IDG.nt);IDG.pick=null;IDG.built=[];IDG.fb=null;IDG.heard='';IDG.listening=false;const q=IDG.q[IDG.i];if(!q) return;
+  if(q.t==='listen') setTimeout(()=>{if(IDG.scr==='run'&&IDG.q[IDG.i]===q) idiSpeak(q.p.o,IDX.lang)},350);
+  if(IDG.mode==='blitz'){IDG.tl=q.t==='build'?30:14;IDG.tleft=IDG.tl;IDG.timer=setInterval(()=>{IDG.tleft-=.1;const b=document.getElementById('idg-bar');if(b) b.style.width=Math.max(0,IDG.tleft/IDG.tl*100)+'%';if(IDG.tleft<=0){clearInterval(IDG.timer);idgAnswer(false,'o tempo acabou ⏰')}},100)}}
+function idgAnswer(ok,info){const q=IDG.q[IDG.i];if(!q||IDG.fb) return;clearInterval(IDG.timer);IDG.fb={ok,info:info||''};IDG.res.push({p:q.p,ok});if(ok) IDG.ok++;
+  idiRe();if(ok) IDG.nt=setTimeout(idgNext,q.t==='fale'?1400:1000)}
+function idgNext(){clearTimeout(IDG.nt);if(IDG.scr!=='run') return;IDG.i++;if(IDG.i>=IDG.q.length){idgFinish();return}idgQInit();idiRe()}
+function idgFinish(){idgStop();const N=IDG.q.length,ok=IDG.ok,thr=Math.ceil(N*.625);const st=ok===N?3:ok>=N*.8?2:ok>=thr?1:0;IDG.stars=st;const I=ensureIdi();
+  if(!IDG.unit){I.g=I.g||{};const k=IDX.lang+'|'+IDG.mode+'|'+IDG.f;I.g[k]=Math.max(I.g[k]||0,st)}
+  const xp=ok*2+st*3;IDG.xp=xp;I.xp=(I.xp||0)+xp;idgMark();
+  save();IDG.scr='end';if(st>0) idgConfetti();window.scrollTo(0,0);idiRe()}
+function idgConfetti(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;const c=document.createElement('div');c.className='idg-conf';c.setAttribute('aria-hidden','true');const E=['🎉','⭐','🥁','✨','🎶','💖'];
+  for(let i=0;i<34;i++){const s=document.createElement('span');s.textContent=E[i%E.length];s.style.left=Math.random()*100+'%';s.style.animationDelay=Math.random()*.6+'s';s.style.fontSize=(18+Math.random()*18)+'px';c.appendChild(s)}document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}
+/* ---------- telas dos jogos ---------- */
+function idgDots(){return '<div class="idg-dots" aria-label="Progresso">'+IDG.q.map((q,i)=>'<i class="'+(i<IDG.res.length?(IDG.res[i].ok?'ok':'no'):i===IDG.i?'now':'')+'"></i>').join('')+'</div>'}
+function idgFb(q){if(!IDG.fb) return '';const f=IDG.fb;const note=q.p.n?'<small>'+esc(q.p.n)+'</small>':'';
+  return '<div class="idg-fb '+(f.ok?'ok':'no')+'" aria-live="polite"><b>'+(f.ok?esc(IDG_OK[(IDG.i*3+IDG.f)%IDG_OK.length]):esc(f.info||'ops, não foi dessa vez'))+'</b><span class="idg-ans">'+esc(q.p.o)+'<button type="button" class="idi-say" data-act="idg-say" aria-label="Ouvir">🔊</button></span><span class="idg-pt">'+esc(q.p.pt)+'</span>'+note+(f.ok?'':'<button type="button" class="btn btn-red" data-act="idg-next">Continuar</button>')+'</div>'}
+function idgQHTML(q){let h='';const lock=!!IDG.fb;
+  if(q.t==='choose'||q.t==='listen'){
+    h+=q.t==='choose'?'<p class="idg-lab">como se diz em '+IDG_SAY[IDX.lang]+'?</p><p class="idg-big">'+esc(q.show)+'</p>':'<p class="idg-lab">o que isso significa?</p><button type="button" class="idg-play" data-act="idg-say" aria-label="Ouvir de novo"><span>🔊</span><small>toque pra ouvir</small></button>'+(IDG.fb?'':'<button type="button" class="btn btn-sm btn-ghost" data-act="idg-hint">ver o texto</button>')+(IDG.hint?'<p class="idg-big sm">'+esc(q.p.o)+'</p>':'');
+    h+='<div class="idg-opts">'+q.opts.map((o,i)=>'<button type="button" class="idg-opt'+(lock?(i===q.ans?' right':i===IDG.pick?' wrong':''):'')+'" data-act="idg-pick" data-i="'+i+'"'+(lock?' disabled':'')+'>'+esc(o)+'</button>').join('')+'</div>'}
+  else if(q.t==='build'){const used=new Set(IDG.built);
+    h+='<p class="idg-lab">monte em '+IDG_SAY[IDX.lang]+'</p><p class="idg-big">'+esc(q.p.pt)+'</p><div class="idg-line" aria-label="Sua frase">'+(IDG.built.length?IDG.built.map((b,k)=>'<button type="button" class="idg-tok on" data-act="idg-untok" data-k="'+k+'"'+(lock?' disabled':'')+'>'+esc(q.bank[b].w)+'</button>').join(''):'<span class="idg-ph">toque nas palavras abaixo</span>')+'</div><div class="idg-bank">'+q.bank.map((b,i)=>'<button type="button" class="idg-tok" data-act="idg-tok" data-i="'+i+'"'+(used.has(i)||lock?' disabled':'')+'>'+esc(b.w)+'</button>').join('')+'</div>'}
+  else if(q.t==='cloze'){
+    h+='<p class="idg-lab">complete a frase</p><p class="idg-big sm">'+esc((q.before?q.before+' ':'')+q.pre)+'<span class="idg-gap">'+(IDG.fb?esc(q.word):'_____')+'</span>'+esc(q.post+(q.after?' '+q.after:''))+'</p>'+(IDG.f<11||IDG.hint||IDG.fb?'<p class="idg-pt">'+esc(q.p.pt)+'</p>':'<button type="button" class="btn btn-sm btn-ghost" data-act="idg-hint">ver a tradução</button>')+'<div class="idg-opts two">'+q.opts.map((o,i)=>'<button type="button" class="idg-opt'+(lock?(i===q.ans?' right':i===IDG.pick?' wrong':''):'')+'" data-act="idg-pick" data-i="'+i+'"'+(lock?' disabled':'')+'>'+esc(o)+'</button>').join('')+'</div>'}
+  else{h+='<p class="idg-lab">fale em '+IDG_SAY[IDX.lang]+'</p><p class="idg-big">'+esc(q.p.o)+'</p><p class="idg-pt">'+esc(q.p.pt)+'</p><div class="actions"><button type="button" class="btn btn-sm btn-ghost" data-act="idg-say">🔊 ouvir antes</button></div>'
+    +(IDG.fb?'':'<button type="button" class="idg-mic'+(IDG.listening?' on':'')+'" data-act="idg-mic" aria-label="Falar">'+(IDG.listening?'🎙️ ouvindo…':'🎤 toque e fale')+'</button><button type="button" class="btn btn-sm btn-ghost" data-act="idg-skip">pular</button>')+(IDG.heard?'<p class="small">o app entendeu: <b>'+esc(IDG.heard)+'</b></p>':'')}
+  return h}
+function idgRunHTML(){const q=IDG.q[IDG.i];const M=IDG_MODES.find(m=>m[0]===IDG.mode);
+  return '<div class="idg-run"><div class="idg-top"><button type="button" class="btn btn-sm btn-ghost" data-act="idg-quit" aria-label="Sair">✕</button><span class="idg-ti">'+M[1]+' '+esc(M[2])+(IDG.unit?'':' · fase '+IDG.f)+'</span><span class="idg-sc">'+IDG.ok+' ✓</span></div>'+idgDots()+(IDG.mode==='blitz'?'<div class="idg-time"><i id="idg-bar" style="width:'+Math.max(0,IDG.tleft/(IDG.tl||1)*100)+'%"></i></div>':'')
+    +'<section class="idg-card">'+idgQHTML(q)+'</section>'+idgFb(q)+'</div>'}
+function idgEndHTML(){const N=IDG.q.length,st=IDG.stars,M=IDG_MODES.find(m=>m[0]===IDG.mode);const msg=st?IDG_WIN[(IDG.f+IDG.ok)%IDG_WIN.length]:IDG_LOSE[(IDG.f+IDG.ok)%IDG_LOSE.length];
+  return '<div class="idg-end"><div class="idg-stars" aria-label="'+st+' de 3 estrelas">'+[1,2,3].map(i=>'<span class="'+(i<=st?'on':'')+'">★</span>').join('')+'</div><h2 class="idg-h">'+esc(msg)+'</h2><p class="idg-sub">'+IDG.ok+' de '+N+' certas · +'+IDG.xp+' xp'+(IDG.unit?'':' · fase '+IDG.f)+'</p>'
+    +'<div class="actions idg-acts">'+(IDG.unit?'<button type="button" class="btn btn-red" data-act="idg-again">jogar de novo</button>':(st&&IDG.f<IDG_NF?'<button type="button" class="btn btn-red" data-act="idg-go" data-m="'+IDG.mode+'" data-f="'+(IDG.f+1)+'">próxima fase →</button><button type="button" class="btn" data-act="idg-again">repetir</button>':'<button type="button" class="btn btn-red" data-act="idg-again">tentar de novo</button>'))+'<button type="button" class="btn btn-ghost" data-act="idg-phases">'+(IDG.unit?'voltar':'todas as fases')+'</button></div>'
+    +'<h3 class="idg-rev-h">revisão rápida</h3><ul class="idg-rev">'+IDG.res.map(r=>'<li class="'+(r.ok?'ok':'no')+'"><span class="idg-mk">'+(r.ok?'✓':'✗')+'</span><div><b>'+esc(r.p.o)+'</b><small>'+esc(r.p.pt)+'</small></div><button type="button" class="idi-say" data-act="idg-sayw" data-w="'+esc(r.p.o)+'" aria-label="Ouvir">🔊</button></li>').join('')+'</ul></div>'}
+function idgPhasesHTML(){const I=ensureIdi(),L=IDX.lang,M=IDG_MODES.find(m=>m[0]===IDG.mode),g=I.g||{};const last=(I.last||{})[L];
+  return '<div class="idg-ph-wrap"><div class="idg-top"><button type="button" class="btn btn-sm btn-ghost" data-act="idg-home">← voltar</button><span class="idg-ti">'+M[1]+' '+esc(M[2])+'</span></div><p class="small muted">'+esc(M[3])+' São '+IDG_NF+' fases, todas abertas. Quanto mais pra frente, mais difícil.</p><div class="idg-fases">'
+    +Array.from({length:IDG_NF},(_,i)=>{const f=i+1,s=g[L+'|'+IDG.mode+'|'+f]||0,cur=last&&last.mode===IDG.mode&&last.f===f;return '<button type="button" class="idg-f s'+s+(cur?' cur':'')+'" data-act="idg-go" data-m="'+IDG.mode+'" data-f="'+f+'"><b>'+f+'</b><span>'+(s?'★'.repeat(s):'·')+'</span></button>'}).join('')+'</div></div>'}
+/* ---------- home divertida ---------- */
+function idiRoot(){if(IDG.scr==='run') return idgRunHTML();if(IDG.scr==='end') return idgEndHTML();if(IDG.scr==='phases') return idgPhasesHTML();return null}
+document.addEventListener('click',ev=>{const a=ev.target.closest('[data-act^="idg-"],[data-act="idg-other"]');if(!a||false) return;const act=a.dataset.act;const u=IDG.q&&IDG.q[IDG.i];
+  if(act==='idg-other'){IDX.dayn=(IDX.dayn||0)+1;idiRe();return}
+  if(act==='idg-phases-open'){IDG.mode=a.dataset.m;IDG.scr='phases';IDG.unit=null;window.scrollTo(0,0);idiRe();return}
+  if(act==='idg-go'){if(a.dataset.m==='fale'&&!IDG_SR){toast('Este navegador não ouve o microfone para esse jogo.');return}idgStart(a.dataset.m,+a.dataset.f,null);return}
+  if(act==='idg-unit'){idgStart(a.dataset.m,1,IDX.unit);return}
+  if(act==='idg-again'){idgStart(IDG.mode,IDG.f,IDG.unit);return}
+  if(act==='idg-phases'){idgStop();if(IDG.unit){IDG.scr=null;IDG.unit=null}else IDG.scr='phases';idiRe();return}
+  if(act==='idg-home'||act==='idg-quit'){idgStop();IDG.scr=act==='idg-quit'&&!IDG.unit?'phases':null;if(act==='idg-quit'&&IDG.unit){IDG.scr=null}idiRe();return}
+  if(act==='idg-sayw'){idiSpeak(a.dataset.w,IDX.lang);return}
+  if(act==='idg-say'){const q=IDG.q[IDG.i];if(q) idiSpeak(q.p.o,IDX.lang);return}
+  if(act==='idg-hint'){IDG.hint=true;idiRe();return}
+  if(act==='idg-next'){idgNext();return}
+  if(!u||IDG.scr!=='run') return;
+  if(act==='idg-pick'&&!IDG.fb){IDG.pick=+a.dataset.i;const ok=IDG.pick===u.ans;idgAnswer(ok,ok?'':'a certa era: '+(u.t==='cloze'?u.word:u.t==='listen'?u.p.pt:u.p.o));return}
+  if(act==='idg-tok'&&!IDG.fb){IDG.built.push(+a.dataset.i);if(IDG.built.length===u.words.length){const got=IDG.built.map(i=>u.bank[i].w);const ok=got.join(' ')===u.words.join(' ');idgAnswer(ok,ok?'':'quase! era na ordem de cima');}else idiRe();return}
+  if(act==='idg-untok'&&!IDG.fb){IDG.built.splice(+a.dataset.k,1);idiRe();return}
+  if(act==='idg-skip'&&!IDG.fb){idgAnswer(false,'sem problema, fica pra próxima');return}
+  if(act==='idg-mic'&&!IDG.fb){if(IDG.listening){try{IDG.rec&&IDG.rec.stop()}catch(e){}return}
+    try{const r=new IDG_SR();IDG.rec=r;r.lang=IDI[IDX.lang].voz;r.interimResults=false;r.maxAlternatives=3;IDG.listening=true;idiRe();
+      r.onresult=e=>{const alts=[];for(const al of e.results[0]) alts.push(al.transcript);IDG.listening=false;const exp=idgNorm(u.p.o).split(' ').filter(Boolean);let best=0,bt=alts[0]||'';alts.forEach(t=>{const h=new Set(idgNorm(t).split(' '));const sc=exp.filter(w=>h.has(w)).length/Math.max(1,exp.length);if(sc>best){best=sc;bt=t}});IDG.heard=bt;const ok=best>=.6;idgAnswer(ok,ok?'':'o app entendeu '+Math.round(best*100)+'%. tenta de novo na próxima!')};
+      r.onerror=()=>{IDG.listening=false;IDG.heard='';toast('Não consegui ouvir. Confira a permissão do microfone.');idiRe()};r.onend=()=>{if(IDG.listening){IDG.listening=false;idiRe()}};r.start()}catch(e){IDG.listening=false;toast('Não consegui abrir o microfone.');idiRe()}return}});
+
+function idiUnitHTML(u){const I=ensureIdi();const L=IDX.lang;const seen=I.seen[u.id]||{};const t=IDX.tab;
+  const ui=idiUnits(L).findIndex(x=>x.id===u.id);let h='<section class="idv-unit-head" style="--h:'+((ui*47+(L==='es'?20:330))%360)+'"><span class="em">'+(u.gen?'✨':(IDG_EMO[L][ui]||'💬'))+'</span><h2>'+esc(u.t)+'</h2><p>'+esc(u.lead)+'</p><div class="idv-train" role="group" aria-label="Treinar essas frases">'+IDG_MODES.filter(m=>m[0]!=='fale'&&m[0]!=='listen'||m[0]==='listen'&&('speechSynthesis' in window)).map(m=>'<button type="button" data-act="idg-unit" data-m="'+m[0]+'"><span>'+m[1]+'</span>'+esc(m[2])+'</button>').join('')+'</div></section><div class="mr-tabs rc-tabs" role="group" aria-label="Partes">'+[['frases','Frases'],['regras','Regras e padrões'],['dif','Diferenças'],['quiz','Quiz'],['cartas','Revisar']].map(([k,l])=>'<button type="button" data-act="idi-tab" data-v="'+k+'" aria-pressed="'+(t===k)+'">'+l+'</button>').join('')+'</div>';
+  if(t==='frases') h+='<ul class="idi-fr">'+u.fr.map((f,i)=>'<li class="'+(seen[i]?'seen':'')+'"><div class="idi-fr-h"><b class="idi-orig">'+esc(f[0])+'</b><button type="button" class="idi-say" data-act="idi-say" data-i="'+i+'" aria-label="Ouvir">🔊</button></div><p class="idi-pt">'+esc(f[1])+'</p>'+(f[2]?'<p class="small muted">'+esc(f[2])+'</p>':'')+'</li>').join('')+'</ul>';
+  if(t==='regras') h+=u.rg.map(([a,b])=>'<section class="panel idi-rg"><h3>'+esc(a)+'</h3><p>'+esc(b)+'</p></section>').join('');
+  if(t==='dif') h+=(u.df||[]).map(([a,b])=>'<section class="panel idi-df"><h3>'+esc(a)+'</h3><p>'+esc(b)+'</p></section>').join('')||'<p class="small muted">Sem diferenças regionais nesta unidade.</p>';
+  if(t==='quiz'){const it=u.qz[IDX.qi];if(!it) h+='<section class="panel"><p class="big">'+IDX.qs+' de '+u.qz.length+'</p><div class="actions"><button type="button" class="btn btn-red" data-act="idi-qreset">De novo</button></div></section>';
+    else h+='<section class="panel"><span class="tag">'+(IDX.qi+1)+' de '+u.qz.length+'</span><p class="sf-q">'+esc(it[0])+'</p><div class="ev-opts">'+it[1].map((o,i)=>'<button type="button" class="ev-opt'+(IDX.qp!=null?(i===it[2]?' right':i===IDX.qp?' wrong':''):'')+'" data-act="idi-qp" data-i="'+i+'"'+(IDX.qp!=null?' disabled':'')+'>'+esc(o)+'</button>').join('')+'</div>'+(IDX.qp!=null?'<p class="fb '+(IDX.qp===it[2]?'ok':'no')+'">'+esc(it[3])+'</p><div class="actions"><button type="button" class="btn btn-red" data-act="idi-qn">Próxima</button></div>':'')+'</section>'}
+  if(t==='cartas'){const k=IDX.card||0;const f=u.fr[k%u.fr.length];h+='<section class="panel idi-card-rev"><p class="small muted">Leia a frase em português e tente falar em '+(L==='en'?'inglês':'espanhol')+'. Depois vire.</p><p class="rc-big">'+esc(f[1])+'</p>'+(IDX.flip?'<p class="idi-orig">'+esc(f[0])+'</p><p class="small muted">'+esc(f[2]||'')+'</p>':'')+'<div class="actions"><button type="button" class="btn" data-act="idi-flip">'+(IDX.flip?'Esconder':'Virar')+'</button>'+(IDX.flip?'<button type="button" class="btn btn-ghost" data-act="idi-say" data-i="'+(k%u.fr.length)+'">🔊 Ouvir</button>':'')+'<button type="button" class="btn btn-red" data-act="idi-nextcard">Próxima</button></div></section>'}
+  return h+'<div class="actions"><button type="button" class="btn btn-ghost" data-act="idi-home">← Unidades</button></div>'}
+document.addEventListener('click',ev=>{const a=ev.target.closest('[data-act^="idi-"]');if(!a||false) return;const act=a.dataset.act;const I=ensureIdi();const u=IDX.unit&&idiUnits(IDX.lang).find(x=>x.id===IDX.unit);
+  if(act==='idi-lang'){IDX.lang=a.dataset.v;I.lang=IDX.lang;saveSoon();IDX.unit=null;IDG.scr=null;idgStop()}else if(act==='idi-open'){IDX.unit=a.dataset.v;IDX.tab='frases';IDX.qi=0;IDX.qp=null;IDX.qs=0;IDX.card=0;IDX.flip=false;window.scrollTo(0,0)}else if(act==='idi-home'){IDX.unit=null;IDX.chat=false;IDG.scr=null;idgStop()}
+  else if(act==='idi-tab'){IDX.tab=a.dataset.v}else if(act==='idi-say'&&u){const i=+a.dataset.i;idiSpeak(u.fr[i][0],IDX.lang);(I.seen[u.id]=I.seen[u.id]||{})[i]=1;saveSoon();a.closest('li')&&a.closest('li').classList.add('seen');return}
+  else if(act==='idi-qp'&&u){IDX.qp=+a.dataset.i;if(IDX.qp===u.qz[IDX.qi][2]) IDX.qs++}else if(act==='idi-qn'&&u){IDX.qi++;IDX.qp=null;if(IDX.qi>=u.qz.length){I.quiz[u.id]=Math.max(I.quiz[u.id]||0,IDX.qs);save()}}else if(act==='idi-qreset'){IDX.qi=0;IDX.qp=null;IDX.qs=0}
+  else if(act==='idi-flip'){IDX.flip=!IDX.flip}else if(act==='idi-nextcard'){IDX.card=(IDX.card||0)+1+Math.floor(Math.random()*3);IDX.flip=false}
+  idiRe()});
+/* ===== habla · telas ===== */
+const IDG_TAG={en:['bora falar inglês sem travar? 💗','today we speak like natives 😎','seu inglês, mas com ginga ✨','vamos soltar essa língua?'],es:['¡vamos a hablar español! 💃','bora soltar o espanhol sem medo?','hola, hola, ¿qué tal? ☀️','seu espanhol, mas com swing ✨']};
+function idiDayPhrase(lang){const P=idgPool(lang,null);if(!P.length) return null;const k=idiDay(new Date())+(IDX.dayn||0);return P[hash(lang+k)%P.length]}
+function idiHome(){const I=ensureIdi(),L=IDX.lang,U=idiUnits(L),lv=idgLevel(),st=idgStreak(),dp=idiDayPhrase(L),last=(I.last||{})[L],g=I.g||{};
+  const tag=IDG_TAG[L][hash(L+idiDay(new Date()))%IDG_TAG[L].length];
+  const stars=Object.entries(g).filter(([k])=>k.startsWith(L+'|')).reduce((a,[,v])=>a+v,0);
+  const cont=last?{m:last.mode,f:(g[L+'|'+last.mode+'|'+last.f]>0&&last.f<IDG_NF)?last.f+1:last.f}:{m:'choose',f:1};const cm=IDG_MODES.find(m=>m[0]===cont.m);
+  return '<section class="idv-hero"><div class="idv-flags" role="group" aria-label="Idioma">'+Object.keys(IDI).map(k=>'<button type="button" class="idv-flag'+(IDX.lang===k?' on':'')+'" data-act="idi-lang" data-v="'+k+'" aria-pressed="'+(IDX.lang===k)+'"><span>'+IDG_FLAG[k]+'</span><b>'+IDI[k].n+'</b></button>').join('')+'</div>'
+    +'<div class="idv-mascot"><span class="idv-heart" aria-hidden="true">💗</span><p class="idv-say">'+esc(tag)+'</p></div>'
+    +'<div class="idv-stats"><span title="dias seguidos">🔥 <b>'+st+'</b> '+(st===1?'dia':'dias')+'</span><span>⭐ <b>'+stars+'</b></span><span>'+esc(lv.name)+'</span></div><div class="idv-xp" aria-label="Progresso do nível"><i style="width:'+lv.pct+'%"></i></div><p class="idv-xpt">'+lv.xp+' xp'+(lv.to?' · faltam '+(lv.to-lv.xp)+' pro próximo nível':' · nível máximo!')+'</p>'
+    +'<button type="button" class="idv-cta" data-act="idg-go" data-m="'+cont.m+'" data-f="'+cont.f+'"><span>▶ '+(last?'continuar':'bora jogar')+'</span><small>'+cm[1]+' '+esc(cm[2])+' · fase '+cont.f+'</small></button></section>'
+    +(dp?'<section class="idv-day"><span class="idv-tag">frase do dia ✦</span><p class="idv-o">'+esc(dp.o)+'</p><p class="idv-pt">'+esc(dp.pt)+'</p><div class="actions"><button type="button" class="btn btn-sm" data-act="idg-sayw" data-w="'+esc(dp.o)+'">🔊 ouvir</button><button type="button" class="btn btn-sm btn-ghost" data-act="idg-other">outra frase</button></div></section>':'')
+    +'<h2 class="idv-h">jogos</h2><div class="idv-games">'+IDG_MODES.filter(m=>m[0]!=='fale'||IDG_SR).map(m=>{const done=Array.from({length:IDG_NF},(_,i)=>g[L+'|'+m[0]+'|'+(i+1)]>0).filter(Boolean).length;return '<button type="button" class="idv-game g-'+m[0]+'" data-act="idg-phases-open" data-m="'+m[0]+'"><span class="idv-ge">'+m[1]+'</span><b>'+esc(m[2])+'</b><small>'+done+'/'+IDG_NF+' fases</small></button>'}).join('')+'</div>'
+    +'<h2 class="idv-h">temas</h2><div class="idv-units">'+U.map((u,i)=>{const seen=Object.keys((I.seen[u.id])||{}).length;const q=I.quiz[u.id];const em=u.gen?'✨':(IDG_EMO[L][i]||'💬');return '<button type="button" class="idv-unit" style="--h:'+(300+(i*23)%80)+'" data-act="idi-open" data-v="'+u.id+'"><span class="idv-ue">'+em+'</span><span class="idv-ut"><b>'+esc(u.t)+'</b><small>'+u.fr.length+' frases'+(q!=null?' · quiz '+q+'/'+u.qz.length:'')+(seen?' · '+seen+' ouvidas':'')+'</small></span><span class="idv-go" aria-hidden="true">›</span></button>'}).join('')+'</div>'}
+function viewIdiomas(){const u=IDX.unit&&idiUnits(IDX.lang).find(x=>x.id===IDX.unit);const root=idiRoot();return root||(u?idiUnitHTML(u):idiHome())}
+function idiRe(){const y=window.scrollY;document.body.dataset.l=IDX.lang;$('#habla').innerHTML=viewIdiomas();window.scrollTo(0,y)}
+document.addEventListener('submit',e=>e.preventDefault());
+try{const l=ensureIdi().lang;if(l&&IDI[l]) IDX.lang=l}catch(e){}
+idiRe();
+
+</script>
+<script src="bele-rt.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BELE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070505; --ink:#DDB0A6; --dim:#8E6A63; --faint:#241c1b; --line:#3a2d2b;
+  --paper:#FFFFFF; --rose:#8C4A43; --rose-dim:#B98580; --rose-faint:#F3E6E3; --paper-edge:#D8C4C0;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#070505; --ink:#DDB0A6; } }
+:root[data-theme="dark"]{ --bg:#070505; --ink:#DDB0A6; }
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 18px) 22px calc(env(safe-area-inset-bottom,0px) + 22px)}
+.screen.on{display:flex}
+
+/* ---------- início ---------- */
+#home{justify-content:center;gap:0;text-align:center}
+.suits{display:flex;gap:10px;justify-content:center;margin-bottom:18px}
+.suits svg{width:22px;height:22px;fill:var(--ink)}
+.logo{font-family:var(--serif);font-weight:500;font-size:clamp(72px,24vw,120px);letter-spacing:.18em;margin:0 0 0 .18em;line-height:1}
+.tag{font-size:13px;color:var(--dim);letter-spacing:.06em;margin:14px 0 42px}
+.choices{display:flex;flex-direction:column;gap:12px;width:min(100%,320px)}
+.choice{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;text-align:left;transition:border-color .2s}
+.choice:hover{border-color:var(--dim)}
+.choice .sw{width:34px;height:46px;border-radius:5px;flex:none;border:1px solid var(--dim)}
+.choice .sw.b{background:#0c0a0a}
+.choice .sw.w{background:var(--paper);border-color:var(--paper-edge)}
+.choice .sw.m{background:linear-gradient(135deg,#0c0a0a 50%,var(--paper) 50%)}
+.choice strong{display:block;font-weight:500;font-size:15px}
+.choice span{font-size:12px;color:var(--dim)}
+.homelinks{display:flex;gap:22px;margin-top:30px;font-size:13px;color:var(--dim)}
+.homelinks button{text-decoration:underline;text-underline-offset:4px}
+.adult{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);font-size:11px;color:var(--dim)}
+
+/* ---------- jogo ---------- */
+#game{justify-content:space-between}
+.top{width:100%;max-width:420px;display:flex;align-items:center;justify-content:space-between}
+.top .mini{font-family:var(--serif);font-size:24px;letter-spacing:.2em}
+.iconbtn{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line)}
+.iconbtn svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.4}
+.status{text-align:center;font-size:13px;color:var(--dim);min-height:40px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.status .turn{color:var(--ink);font-size:15px;font-weight:400}
+.stage{flex:1;display:grid;place-items:center;width:100%;perspective:1400px}
+.card{--w:min(76vw,330px,calc((100vh - 290px) * 63 / 88));width:var(--w);aspect-ratio:63/88;position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+.card.flipped{transform:rotateY(180deg)}
+.card.noanim{transition:none}
+.face{position:absolute;inset:0;border-radius:calc(var(--w) * .052);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.front{transform:rotateY(180deg)}
+/* verso */
+.back{background:#0c0a0a;padding:calc(var(--w)*.041);box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.back .frame{position:absolute;inset:calc(var(--w)*.041);border:1px solid var(--ink);border-radius:calc(var(--w)*.03)}
+.back .pat{position:absolute;inset:calc(var(--w)*.072);border:1px solid var(--dim);border-radius:calc(var(--w)*.025);background-image:var(--pat);background-size:calc(var(--w)*.2) calc(var(--w)*.17)}
+.back .medal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:60%;height:27%;border:1px solid var(--dim);border-radius:999px;background:#0c0a0a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.back .medal b{font-family:var(--serif);font-weight:500;font-size:calc(var(--w)*.1);letter-spacing:.14em;margin-left:.14em;color:var(--ink)}
+.back .medal i{display:flex;gap:8px}
+.back .medal svg{width:calc(var(--w)*.035);height:calc(var(--w)*.035);fill:var(--dim)}
+.card.white .back{background:var(--paper);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.card.white .back .frame{border-color:var(--rose)}
+.card.white .back .pat{border-color:var(--rose-dim);background-image:var(--patw)}
+.card.white .back .medal{background:var(--paper);border-color:var(--rose-dim)}
+.card.white .back .medal b{color:var(--rose)}
+.card.white .back .medal svg{fill:var(--rose-dim)}
+/* frente */
+.front{background:#0c0a0a;--c:var(--ink);--d:var(--dim);color:var(--c);box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.card.white .front{background:var(--paper);--c:var(--rose);--d:var(--rose-dim)}
+.front .frame{position:absolute;inset:calc(var(--w)*.041);border:1px solid var(--d);border-radius:calc(var(--w)*.032)}
+.corner{position:absolute;display:flex;flex-direction:column;align-items:center;gap:calc(var(--w)*.012);left:calc(var(--w)*.07);top:calc(var(--w)*.075);font-weight:500;font-size:calc(var(--w)*.062);line-height:1}
+.corner svg{width:calc(var(--w)*.05);height:calc(var(--w)*.05);fill:var(--c)}
+.corner.br{left:auto;top:auto;right:calc(var(--w)*.07);bottom:calc(var(--w)*.075);transform:rotate(180deg)}
+.cat{position:absolute;left:21%;right:12.5%;top:calc(var(--w)*.14);text-align:center;font-size:calc(var(--w)*.034);letter-spacing:.3em;color:var(--d);padding-bottom:calc(var(--w)*.03);border-bottom:1px solid var(--d)}
+.content{position:absolute;left:11%;right:11%;top:32%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.content .orn svg{width:calc(var(--w)*.07);height:calc(var(--w)*.07);fill:var(--d)}
+.content h2{margin:calc(var(--w)*.035) 0 calc(var(--w)*.03);font-weight:500;font-size:calc(var(--w)*.053);letter-spacing:.02em;text-transform:uppercase;line-height:1.25}
+.content p{margin:0;font-size:calc(var(--w)*.047);line-height:1.5;max-width:26ch}
+.card.white .content p{font-size:calc(var(--w)*.058);font-weight:400;line-height:1.45;margin-top:calc(var(--w)*.035)}
+.foot{position:absolute;left:0;right:0;bottom:calc(var(--w)*.12);text-align:center;font-family:var(--serif);font-size:calc(var(--w)*.04);letter-spacing:.3em;color:var(--d)}
+.actions{width:100%;max-width:420px;display:flex;gap:10px}
+.btn{flex:1;padding:15px 12px;border-radius:12px;border:1px solid var(--line);font-size:14px;font-weight:400;transition:background .2s,border-color .2s}
+.btn.primary{background:var(--ink);color:#0c0a0a;border-color:var(--ink);font-weight:500}
+.btn:disabled{opacity:.35}
+.keep{display:none}
+.keep.on{display:block}
+
+/* ---------- folhas ---------- */
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet.on{display:flex}
+.panel{width:100%;max-width:520px;max-height:88%;overflow-y:auto;background:#110d0d;border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:26px 24px calc(env(safe-area-inset-bottom,0px) + 26px)}
+.panel h3{font-family:var(--serif);font-weight:500;font-size:34px;margin:0 0 16px}
+.panel h4{font-weight:500;font-size:14px;margin:22px 0 6px}
+.panel p{font-size:14px;line-height:1.65;margin:0;color:#cfa59c}
+.menu{display:flex;flex-direction:column}
+.menu button{text-align:left;padding:16px 2px;border-bottom:1px solid var(--line);font-size:15px;display:flex;justify-content:space-between}
+.menu button small{color:var(--dim)}
+.close{margin-top:20px;width:100%}
+label{display:block;font-size:13px;color:var(--dim);margin:16px 0 6px}
+input,textarea,select{width:100%;background:#0a0808;border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-size:15px;padding:12px}
+textarea{min-height:96px;resize:vertical}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:14px}
+.seg button[aria-pressed="true"]{border-color:var(--ink);background:#1d1615}
+.list{margin-top:12px}
+.item{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+.item button{color:var(--dim);font-size:13px;text-decoration:underline;flex:none}
+.empty{color:var(--dim);font-size:14px;padding:10px 0}
+.safe{font-family:var(--serif);font-size:30px;margin:6px 0 4px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 100px);transform:translateX(-50%);background:var(--ink);color:#0c0a0a;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:500;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+
+/* ---------- roleta ---------- */
+#wheel{justify-content:space-between}
+.wheelwrap{flex:1;display:grid;place-items:center;width:100%}
+.wheelbox{position:relative;width:min(88vw,400px,calc(100vh - 260px));aspect-ratio:1}
+.wheelbox svg.w{width:100%;height:100%;transition:transform 4.2s cubic-bezier(.12,.72,.12,1);filter:drop-shadow(0 16px 40px rgba(0,0,0,.7))}
+.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:26px;height:30px;z-index:2}
+.pointer svg{width:100%;height:100%;fill:var(--ink)}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26%;aspect-ratio:1;border-radius:50%;background:var(--ink);color:#0c0a0a;font-weight:500;font-size:clamp(13px,3.6vw,16px);letter-spacing:.08em;border:4px solid #0c0a0a;box-shadow:0 0 0 1px var(--ink)}
+.hub:disabled{opacity:.8}
+.result{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px;z-index:9;perspective:1400px;padding:20px}
+.result.on{display:flex}
+.result .card{--w:min(76vw,330px,calc((100vh - 200px) * 63 / 88))}
+.result .actions{max-width:360px}
+@media (prefers-reduced-motion: reduce){.card{transition:none}.wheelbox svg.w{transition-duration:.01s}}
+</style>
+</head>
+<body>
+
+<!-- início -->
+<section class="screen on" id="home">
+  <div class="suits"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></div>
+  <h1 class="logo">BELE</h1>
+  <p class="tag">um jogo de cartas para elas</p>
+  <div class="choices">
+    <button class="choice" data-mode="pretas"><i class="sw b"></i><div><strong>Cartas pretas</strong><span>Provocação, ação, domínio e máscara</span></div></button>
+    <button class="choice" data-mode="brancas"><i class="sw w"></i><div><strong>Cartas brancas</strong><span>Perguntas de intimidade</span></div></button>
+    <button class="choice" data-mode="tudo"><i class="sw m"></i><div><strong>Misturar tudo</strong><span>Um monte só, pretas e brancas</span></div></button>
+    <button class="choice" id="wheelChoice"><i class="sw m" style="border-radius:50%;width:40px;height:40px;background:conic-gradient(#0c0a0a 0 25%,#fff 0 37.5%,#0c0a0a 0 62.5%,#fff 0 75%,#0c0a0a 0)"></i><div><strong>Roleta</strong><span>Gira, cai numa categoria, sai uma carta</span></div></button>
+  </div>
+  <div class="homelinks"><button data-open="rules">Como jogar</button><button data-open="names">Nomes</button><button data-open="create">Criar carta</button></div>
+  <p class="adult">Para maiores de 18 anos</p>
+</section>
+
+<!-- jogo -->
+<section class="screen" id="game">
+  <div class="top">
+    <button class="iconbtn" id="homeBtn" aria-label="Voltar ao início"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span class="mini">BELE</span>
+    <button class="iconbtn" data-open="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div class="status"><span class="turn" id="turn"></span><span id="count"></span></div>
+  <div class="stage"><div class="card" id="card" role="button" tabindex="0" aria-label="Carta">
+    <div class="face back"><i class="frame"></i><i class="pat"></i><div class="medal"><b>BELE</b><i><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></i></div></div>
+    <div class="face front" id="front"></div>
+  </div></div>
+  <div class="actions">
+    <button class="btn keep" id="keepBtn">Guardar</button>
+    <button class="btn" id="skipBtn">Pular</button>
+    <button class="btn primary" id="drawBtn">Tirar carta</button>
+  </div>
+</section>
+
+<!-- roleta -->
+<section class="screen" id="wheel">
+  <div class="top">
+    <button class="iconbtn" id="wHome" aria-label="Voltar ao início"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span class="mini">BELE</span>
+    <button class="iconbtn" data-open="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div class="status"><span class="turn" id="wTurn"></span><span id="wInfo">Toque no centro pra girar</span></div>
+  <div class="wheelwrap"><div class="wheelbox">
+    <div class="pointer"><svg viewBox="0 0 26 30"><path d="M13 30L0 0h26z"/></svg></div>
+    <svg class="w" id="wSvg" viewBox="-160 -160 320 320"></svg>
+    <button class="hub" id="spin">GIRAR</button>
+  </div></div>
+  <div style="height:10px"></div>
+</section>
+<div class="result" id="result">
+  <div class="card" id="rcard" aria-label="Carta sorteada">
+    <div class="face back"><i class="frame"></i><i class="pat"></i><div class="medal"><b>BELE</b><i><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></i></div></div>
+    <div class="face front" id="rfront"></div>
+  </div>
+  <div class="actions">
+    <button class="btn keep" id="rKeep">Guardar</button>
+    <button class="btn primary" id="rAgain">Girar de novo</button>
+  </div>
+</div>
+
+<!-- menu -->
+<div class="sheet" id="menu"><div class="panel">
+  <h3>Menu</h3>
+  <div class="menu">
+    <button data-open="safe">Palavra de segurança <small id="safePrev"></small></button>
+    <button data-open="kept">Cartas guardadas <small id="keptCount"></small></button>
+    <button data-open="create">Criar carta</button>
+    <button data-open="names">Nomes</button>
+    <button data-open="rules">Como jogar</button>
+    <button id="reshuffle">Embaralhar de novo</button>
+  </div>
+  <button class="btn close" data-close>Fechar</button>
+</div></div>
+
+<!-- regras -->
+<div class="sheet" id="rules"><div class="panel">
+  <h3>Como jogar</h3>
+  <h4>Antes de começar</h4><p>Combinem limites: o que está liberado, o que está fora e o que é “talvez”. Escolham uma palavra de segurança. Dita a palavra, tudo para na hora, sem perguntas e sem climão. Qualquer carta pode ser recusada.</p>
+  <h4>A rodada</h4><p>Toquem em “Tirar carta”, leiam em voz alta e cumpram. Sem cronômetro: cada carta dura o quanto vocês quiserem. Depois é a vez da outra.</p>
+  <h4>Os naipes</h4><p>Copas é o lado do desejo e da imaginação: provocação e máscara. Estrelas é o lado da entrega e do comando: ação e domínio. Os coringas mudam as regras. O Vale Desejo pode ser guardado e usado quando quiserem.</p>
+  <h4>Roleta</h4><p>Girem a roleta: ela cai numa categoria e sai uma carta dela. Copas e estrelas aparecem mais vezes, máscara e coringa são mais raras.</p>
+  <h4>Cartas brancas</h4><p>Perguntas pra se conhecer e dizer o que está sentindo agora. Joguem antes das pretas pra aquecer, ou misturem tudo.</p>
+  <h4>Máscara</h4><p>Deixem à mão a máscara do Ghostface e a capa da Akatsuki.</p>
+  <h4>Domínio</h4><p>Dominar é cuidar. Tapa e lâmina só entram se já tiverem sido combinados antes: tapa leve de mão aberta, faca sempre pelo lado sem fio. Nada de apertar pescoço. Depois da última carta de domínio, carinho, água e conversa.</p>
+  <h4>Semáforo</h4><p>Verde: continua. Amarelo: mais devagar. Vermelho: para agora.</p>
+  <h4>Gravações</h4><p>O que for gravado fica só com vocês duas, e qualquer uma pode pedir pra apagar.</p>
+  <h4>Separe antes</h4><p>Venda, faixa macia, gelo, bebida bem gelada, óleo, mel ou chocolate, batom, um livro, uma faca de mesa sem fio, o celular, as fantasias e uma boa playlist.</p>
+  <button class="btn close" data-close>Fechar</button>
+</div></div>
+
+<!-- palavra de segurança -->
+<div class="sheet" id="safe"><div class="panel">
+  <h3>Palavra de segurança</h3>
+  <p id="safeShow"></p>
+  <label for="safeIn">A palavra de vocês</label>
+  <input id="safeIn" maxlength="40" autocomplete="off">
+  <button class="btn primary close" id="safeSave">Salvar palavra</button>
+  <button class="btn close" data-close>Fechar</button>
+</div></div>
+
+<!-- nomes -->
+<div class="sheet" id="names"><div class="panel">
+  <h3>Nomes</h3>
+  <p>Com os nomes, o jogo mostra de quem é a vez. Pode deixar em branco.</p>
+  <label for="n1">Primeira a jogar</label><input id="n1" maxlength="24" autocomplete="off">
+  <label for="n2">Segunda</label><input id="n2" maxlength="24" autocomplete="off">
+  <button class="btn primary close" id="namesSave">Salvar nomes</button>
+  <button class="btn close" data-close>Fechar</button>
+</div></div>
+
+<!-- criar carta -->
+<div class="sheet" id="create"><div class="panel">
+  <h3>Criar carta</h3>
+  <p>Sua carta entra no monte na próxima vez que embaralharem.</p>
+  <label>Baralho</label>
+  <div class="seg" id="cDeck"><button aria-pressed="true" data-v="pretas">Preta</button><button aria-pressed="false" data-v="brancas">Branca</button></div>
+  <div id="cTitleWrap"><label for="cTitle">Título</label><input id="cTitle" maxlength="30" autocomplete="off"></div>
+  <label for="cText">O que a carta diz</label><textarea id="cText" maxlength="160"></textarea>
+  <button class="btn primary close" id="cSave">Adicionar carta</button>
+  <div class="list" id="cList"></div>
+  <button class="btn close" data-close>Fechar</button>
+</div></div>
+
+<!-- guardadas -->
+<div class="sheet" id="kept"><div class="panel">
+  <h3>Guardadas</h3>
+  <div class="list" id="kList"></div>
+  <button class="btn close" data-close>Fechar</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.2 1.7-2 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c.6 5.5 4.5 9.4 10 10-5.5.6-9.4 4.5-10 10-.6-5.5-4.5-9.4-10-10 5.5-.6 9.4-4.5 10-10z"/></symbol>
+</svg>
+
+<script>
+const BLACK=[{"cat": "PROVOCAÇÃO", "s": "H", "title": "Mapa do Tesouro", "text": "Com a ponta dos dedos, desenhe no corpo dela o caminho que sua boca vai fazer mais tarde. Não pule etapas."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Sussurro", "text": "Diga no ouvido dela, bem devagar, o que você pensou em fazer com ela hoje. Sem encostar."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Só o Pescoço", "text": "Beije apenas o pescoço e a nuca dela. Qualquer outro lugar está proibido até ela implorar."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Fogo e Gelo", "text": "Passe uma pedra de gelo por onde ela escolher. Depois esquente o mesmo caminho com a boca."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Escuridão", "text": "Apaguem todas as luzes agora. Até o fim da próxima carta, só vale o que dá pra sentir."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Adivinha", "text": "Vende os olhos dela e toque três lugares diferentes. Ela precisa adivinhar com o que você tocou."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Quase", "text": "Aproxime sua boca da dela o máximo possível sem beijar. Quem ceder primeiro obedece a próxima ordem da outra."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Choque Térmico", "text": "Encoste uma bebida bem gelada nas partes mais sensíveis dela, onde ela deixar. Depois aqueça com a boca."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Pele com Pele", "text": "Fiquem abraçadas, pele com pele, em silêncio, só sentindo a respiração uma da outra."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Uma Só", "text": "Escolha um lugar e dê uma única lambida. Só uma. Ela vai querer mais e não vai ter."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Obsessão", "text": "Conte qual detalhe do corpo dela te tira do sério e por quê. Depois beije esse lugar."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Mãos Presas", "text": "Ela senta sobre as próprias mãos. Você pode provocar como quiser, mas ela não pode te tocar."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Coisas Quentes", "text": "Fale no ouvido dela as coisas mais quentes que conseguir, sem parar e sem tocar."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Mordidinha", "text": "Escolha três lugares do corpo dela para morder de leve. Ela dá nota de 0 a 10 para cada uma."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Um Minuto", "text": "Fiquem se olhando por 1 minuto inteiro, cronometrado. Ninguém pode tocar, falar nem desviar o olhar."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Óleo Morno", "text": "Massageie as costas dela com óleo. Suas mãos podem escorregar. Um pouquinho."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Em Voz Alta", "text": "Diga em voz alta que você ama aquela coisa que sabe que tira ela do sério. Com detalhes."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Só Respira", "text": "Encoste a boca na pele dela e só respire, sem beijar, subindo do umbigo até o pescoço."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Espelho", "text": "Ela faz um carinho em você; você repete exatamente igual nela. Depois troquem."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Fantasia", "text": "Conte uma fantasia que você nunca disse em voz alta. Ela pode fazer só duas perguntas."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Trilha de Batom", "text": "Passe batom e deixe marcas de beijo num caminho que termine onde você quiser."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Doce", "text": "Passe mel ou chocolate onde quiser no corpo dela e limpe tudo com a boca."}, {"cat": "PROVOCAÇÃO", "s": "H", "title": "Uma Palavra por Vez", "text": "Ela diz onde quer ser beijada, uma palavra de cada vez. Você só obedece."}, {"cat": "MÁSCARA", "s": "H", "title": "Ghostface", "text": "Coloque a máscara do Ghostface e apareça do nada. Ela foge, mas nem tanto. Quando você pegar, a máscara não sai."}, {"cat": "MÁSCARA", "s": "H", "title": "Akatsuki", "text": "Vista a capa da Akatsuki. Sua missão: capturar ela e não deixar escapar até ela se render."}, {"cat": "AÇÃO", "s": "D", "title": "Taça Humana", "text": "Escolha um lugar do seu corpo, derrame um pouco de bebida ali e deixe ela beber devagar."}, {"cat": "AÇÃO", "s": "D", "title": "Reflexo", "text": "Beijem-se de frente para um espelho, sem tirar os olhos do reflexo."}, {"cat": "AÇÃO", "s": "D", "title": "Colo", "text": "Sente no colo dela, de frente, e beije como se fosse a primeira vez."}, {"cat": "AÇÃO", "s": "D", "title": "Três Vezes", "text": "Ela escolhe as partes do corpo. Você passa a língua três vezes em cada uma, sem pressa."}, {"cat": "AÇÃO", "s": "D", "title": "Exploração", "text": "Com os olhos dela vendados, use boca e mãos para explorar o corpo dela onde ela permitir."}, {"cat": "AÇÃO", "s": "D", "title": "Ela Escolhe", "text": "Ela escolhe onde quer a sua boca. Você só sai de lá quando ela deixar."}, {"cat": "AÇÃO", "s": "D", "title": "Marcador de Página", "text": "Prenda um dedo numa página de um livro. Só a outra mão pode dar prazer a ela. Soltou a página, recomeça do zero."}, {"cat": "AÇÃO", "s": "D", "title": "Me Ensina", "text": "Ela coloca a mão sobre a sua e mostra exatamente o ritmo e o lugar que ela gosta."}, {"cat": "AÇÃO", "s": "D", "title": "Sessão Privada", "text": "Escolham um vídeo íntimo e assistam juntas, bem coladas. Tocar é permitido."}, {"cat": "AÇÃO", "s": "D", "title": "Controle Remoto", "text": "Se tiverem um brinquedo, você controla. Ela só pode dizer “mais” ou “menos”."}, {"cat": "AÇÃO", "s": "D", "title": "Gravando", "text": "Gravem um beijo na câmera do celular. Se quiserem, mais que um beijo. O vídeo fica só com vocês duas."}, {"cat": "AÇÃO", "s": "D", "title": "Na Beira", "text": "Leve ela quase ao limite e pare. Repita duas vezes antes de deixar continuar."}, {"cat": "AÇÃO", "s": "D", "title": "Contra a Parede", "text": "Encoste ela na parede e beije como se estivesse com saudade há semanas."}, {"cat": "AÇÃO", "s": "D", "title": "Dança Colada", "text": "Dancem uma música lenta sem roupa, coladas, sem usar as mãos nos lugares óbvios."}, {"cat": "AÇÃO", "s": "D", "title": "Plateia", "text": "Toque-se enquanto ela assiste. Ela não pode te tocar, só olhar."}, {"cat": "AÇÃO", "s": "D", "title": "Pernas Entrelaçadas", "text": "Entrelacem as pernas e encontrem juntas um ritmo. Quem desacelerar primeiro, perde."}, {"cat": "AÇÃO", "s": "D", "title": "O Número do Jogo", "text": "69 cartas não foi à toa. Vocês sabem o que fazer. Ao mesmo tempo, as duas."}, {"cat": "AÇÃO", "s": "D", "title": "Marca Secreta", "text": "Deixe uma marca num lugar que só vocês duas vão ver."}, {"cat": "AÇÃO", "s": "D", "title": "Território Novo", "text": "Descubra um lugar do corpo dela que ninguém nunca beijou. Demore lá."}, {"cat": "AÇÃO", "s": "D", "title": "Pedido", "text": "Ela sussurra no seu ouvido o que quer agora. Você realiza exatamente como ela pediu."}, {"cat": "AÇÃO", "s": "D", "title": "Câmera Lenta", "text": "Tudo o que vocês fizerem agora tem que ser na metade da velocidade."}, {"cat": "AÇÃO", "s": "D", "title": "A Última Peça", "text": "Tire a última peça de roupa dela usando só a boca."}, {"cat": "DOMÍNIO", "s": "D", "title": "Semáforo", "text": "Combinem: verde é continue, amarelo é devagar, vermelho é pare. Valem até o fim da noite."}, {"cat": "DOMÍNIO", "s": "D", "title": "Sim, Senhora", "text": "Pelos próximos minutos, ela só pode te responder com “sim, senhora”."}, {"cat": "DOMÍNIO", "s": "D", "title": "Pulsos", "text": "Prenda os pulsos dela com uma faixa macia, frouxa o bastante para ela se soltar se quiser."}, {"cat": "DOMÍNIO", "s": "D", "title": "Você é Minha?", "text": "Olhando nos olhos, pergunte três vezes: “você é minha?”. Ela confirma as três, cada vez mais alto."}, {"cat": "DOMÍNIO", "s": "D", "title": "Três Ordens", "text": "Dê três ordens, uma de cada vez. Ela pode recusar qualquer uma com a palavra de segurança."}, {"cat": "DOMÍNIO", "s": "D", "title": "De Joelhos", "text": "Mande ela ajoelhar e esperar em silêncio enquanto você decide o que vai fazer."}, {"cat": "DOMÍNIO", "s": "D", "title": "Lâmina Fria", "text": "Passe uma faca pelo corpo dela bem devagar, usando só o lado sem fio. Nada de ponta. O frio do metal faz o resto."}, {"cat": "DOMÍNIO", "s": "D", "title": "Permissão", "text": "Ela não pode chegar lá sem pedir permissão. Você decide quando dizer sim."}, {"cat": "DOMÍNIO", "s": "D", "title": "Olhos Baixos", "text": "Ela não pode olhar pra você até receber ordem. Cada olhadinha vale um tapinha leve."}, {"cat": "DOMÍNIO", "s": "D", "title": "Tapa na Cara", "text": "Só se já foi combinado antes: um tapa leve, de mão aberta, na bochecha. Longe de ouvido, olho e nariz."}, {"cat": "DOMÍNIO", "s": "D", "title": "Pela Nuca", "text": "Segure o cabelo dela pela nuca, com firmeza e cuidado, e conduza o beijo."}, {"cat": "DOMÍNIO", "s": "D", "title": "Contagem", "text": "Dê palmadas leves onde combinarem. Ela conta cada uma em voz alta e agradece."}, {"cat": "DOMÍNIO", "s": "D", "title": "Estátua", "text": "Ela fica imóvel. Você faz o que quiser e ela não pode reagir, nem um suspiro."}, {"cat": "DOMÍNIO", "s": "D", "title": "Inversão", "text": "Quem estava no comando agora obedece. Os papéis ficam trocados até a próxima carta de Domínio."}, {"cat": "DOMÍNIO", "s": "D", "title": "Implora", "text": "Negue o toque que ela mais quer até ela pedir com as palavras certas."}, {"cat": "DOMÍNIO", "s": "D", "title": "Mãos pra Cima", "text": "Ela mantém as mãos acima da cabeça. Se abaixar, recomeça do zero."}, {"cat": "DOMÍNIO", "s": "D", "title": "Recompensa", "text": "Ela obedeceu bem? Dê exatamente o que ela pedir, do jeito que ela pedir."}, {"cat": "DOMÍNIO", "s": "D", "title": "Depois do Fogo", "text": "Abrace, faça carinho, traga água e pergunte como ela está. Cuidar também é dominar."}, {"cat": "CORINGA", "s": "H", "title": "Vale Desejo", "text": "Guarde esta carta. Use quando quiser para pedir qualquer coisa dentro dos limites combinados."}, {"cat": "CORINGA", "s": "D", "title": "Passo", "text": "Não curtiu a carta da vez? Descarte sem culpa e compre outra."}, {"cat": "CORINGA", "s": "H", "title": "Troca", "text": "A carta da vez agora vale ao contrário: ela faz em você."}, {"cat": "CORINGA", "s": "H", "title": "Autoria", "text": "Invente uma carta agora, na hora. Ela tem que cumprir."}];
+const WHITE=[{"s": "H", "text": "Quando você percebeu que estava começando a gostar de mim?"}, {"s": "H", "text": "Qual momento nosso você gostaria de viver pela primeira vez de novo?"}, {"s": "H", "text": "O que eu faço que faz você se sentir amada?"}, {"s": "D", "text": "Qual coisa sobre mim você descobriu e não esperava?"}, {"s": "H", "text": "Em que você acha que nós somos muito parecidas?"}, {"s": "D", "text": "Me conta uma coisa que você já quis me dizer, mas ficou com vergonha."}, {"s": "H", "text": "Diga uma coisa que você admira em mim e nunca falou."}, {"s": "D", "text": "Qual foi seu pensamento mais inesperado sobre mim?"}, {"s": "D", "text": "Qual detalhe meu você observa escondido?"}, {"s": "H", "text": "Qual memória nossa aparece aleatoriamente na sua cabeça?"}, {"s": "H", "text": "Qual momento você sentiu mais saudade de mim?"}, {"s": "D", "text": "Quando você se sente mais atraída por mim?"}, {"s": "D", "text": "Qual atitude minha te deixa com mais vontade de me beijar?"}, {"s": "H", "text": "Qual elogio meu você mais gosta?"}, {"s": "H", "text": "Qual frase minha mais fica na sua cabeça?"}, {"s": "D", "text": "Qual foi a primeira coisa que você reparou em mim?"}, {"s": "H", "text": "Qual ligação nossa você repetiria inteirinha?"}, {"s": "H", "text": "O que passou pela sua cabeça quando me viu hoje?"}, {"s": "H", "text": "Qual música te faz lembrar de mim?"}, {"s": "D", "text": "Qual parte de mim você quer beijar agora?"}, {"s": "D", "text": "O que você está sentindo agora, olhando pra mim?"}, {"s": "H", "text": "O que em mim está te surpreendendo pessoalmente?"}, {"s": "H", "text": "Em que momento você teve certeza de que queria ficar comigo?"}, {"s": "D", "text": "Qual foi a vez que eu mais te surpreendi?"}, {"s": "D", "text": "Me diz uma coisa que você quer que eu faça agora."}, {"s": "H", "text": "Qual foi o momento de hoje que você mais gostou até agora?"}, {"s": "D", "text": "O que você está com vontade de fazer agora e ainda não teve coragem?"}];
+const RANKS=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem("bele:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("bele:"+k,JSON.stringify(v))}catch(e){}}};
+
+// padrões do verso
+function pat(color){const s=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34'><path fill='${color}' transform='translate(4 3) scale(.5)' d='M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.2 1.7-2 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z'/><path fill='${color}' transform='translate(24 20) scale(.5)' d='M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z'/></svg>`;return `url("data:image/svg+xml,${encodeURIComponent(s)}")`}
+document.documentElement.style.setProperty("--pat",pat("#2a2120"));
+document.documentElement.style.setProperty("--patw",pat("#F1E2DF"));
+
+// monta cartas com ranks
+function withRanks(list,white){const c={H:0,D:0};return list.map(x=>{const joker=x.cat==="CORINGA";const r=joker?"":RANKS[c[x.s]++%13];return {...x,rank:r,white}})}
+const B=withRanks(BLACK,false), W=withRanks(WHITE.map(q=>({cat:"INTIMIDADE",s:q.s,title:"",text:q.text})),true);
+
+let mode="pretas", deck=[], cur=null, turnIdx=0, flipped=false, busy=false;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function customCards(){return store.get("custom",[]).map(c=>({cat:c.deck==="brancas"?"INTIMIDADE":"CARTA DE VOCÊS",s:c.deck==="brancas"?"H":"D",title:c.title||"",text:c.text,rank:"",white:c.deck==="brancas",custom:true}))}
+function build(){let base=[];if(mode!=="brancas")base=base.concat(B);if(mode!=="pretas")base=base.concat(W);base=base.concat(customCards().filter(c=>mode==="tudo"||(mode==="brancas")===c.white));deck=shuffle(base);cur=null;turnIdx=0}
+
+function icon(id){return `<svg viewBox="0 0 24 24"><use href="#i-${id}"/></svg>`}
+function renderFront(c,target){
+  const f=target||$("#front"); f.innerHTML="";
+  const suitId=c.s==="H"?"heart":"star";
+  const corner=cls=>{const d=document.createElement("div");d.className="corner "+cls;d.innerHTML=(c.rank?`<span>${c.rank}</span>`:icon("spark"))+icon(suitId);return d};
+  const fr=document.createElement("i");fr.className="frame";f.append(fr,corner(""),corner("br"));
+  const cat=document.createElement("div");cat.className="cat";cat.textContent=c.cat;f.append(cat);
+  const ct=document.createElement("div");ct.className="content";ct.innerHTML=`<span class="orn">${icon(suitId)}</span>`;
+  if(c.title){const h=document.createElement("h2");h.textContent=c.title;ct.append(h)}
+  const p=document.createElement("p");p.textContent=c.text;ct.append(p);f.append(ct);
+  const ft=document.createElement("div");ft.className="foot";ft.textContent="BELE";f.append(ft);
+}
+function names(){return [store.get("n1",""),store.get("n2","")]}
+function status(){
+  const [a,b]=names(); const t=$("#turn");
+  t.textContent=(a&&b)?`Vez de ${turnIdx%2===0?a:b}`:"";
+  $("#count").textContent=deck.length?`${deck.length} ${deck.length===1?"carta":"cartas"} no monte`:"O monte acabou";
+  $("#drawBtn").textContent=deck.length?(cur?"Próxima carta":"Tirar carta"):"Embaralhar de novo";
+  $("#skipBtn").disabled=!cur;
+  $("#keepBtn").classList.toggle("on",!!(cur&&cur.title==="Vale Desejo"));
+  const k=store.get("kept",[]).length; $("#keptCount").textContent=k?String(k):"";
+  const sw=store.get("safe",""); $("#safePrev").textContent=sw;
+}
+const card=$("#card");
+function draw(advanceTurn){
+  if(busy)return;
+  if(!deck.length){build();card.classList.remove("flipped");card.classList.remove("white");status();return}
+  busy=true;
+  const next=deck.pop();
+  const go=()=>{
+    card.classList.toggle("white",next.white);
+    renderFront(next);cur=next;if(advanceTurn)turnIdx++;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{card.classList.add("flipped");status();setTimeout(()=>busy=false,450)}));
+  };
+  if(card.classList.contains("flipped")){card.classList.remove("flipped");setTimeout(go,420)}else go();
+}
+$("#drawBtn").onclick=()=>draw(!!cur);
+$("#skipBtn").onclick=()=>{if(cur)draw(false)};
+card.onclick=()=>{if(!card.classList.contains("flipped"))draw(false)};
+card.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();card.onclick()}};
+$("#keepBtn").onclick=()=>{const k=store.get("kept",[]);k.push("Vale Desejo");store.set("kept",k);toast("Vale Desejo guardado");draw(true)};
+
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id))}
+document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;build();card.classList.remove("flipped","white");if(mode==="brancas")card.classList.add("white");show("game");status()});
+$("#homeBtn").onclick=()=>show("home");
+$("#reshuffle").onclick=()=>{build();card.classList.remove("flipped");card.classList.toggle("white",mode==="brancas");closeAll();status();toast("Cartas embaralhadas")};
+
+// folhas
+function closeAll(){document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("on"))}
+function open(id){closeAll();$("#"+id).classList.add("on");if(id==="safe")fillSafe();if(id==="names")fillNames();if(id==="create")fillCreate();if(id==="kept")fillKept()}
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>open(b.dataset.open));
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeAll);
+document.querySelectorAll(".sheet").forEach(s=>s.onclick=e=>{if(e.target===s)closeAll()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+
+function fillSafe(){const w=store.get("safe","");$("#safeIn").value=w;$("#safeShow").innerHTML="";if(w){const d=document.createElement("div");d.className="safe";d.textContent=w;$("#safeShow").append(d);$("#safeShow").append(document.createTextNode("Dita a palavra, tudo para. Sem perguntas, sem climão. Depois, abraço."))}else{$("#safeShow").textContent="Ainda não tem palavra. Escolham uma antes da primeira carta."}}
+$("#safeSave").onclick=()=>{store.set("safe",$("#safeIn").value.trim());closeAll();status();toast("Palavra salva")};
+function fillNames(){const [a,b]=names();$("#n1").value=a;$("#n2").value=b}
+$("#namesSave").onclick=()=>{store.set("n1",$("#n1").value.trim());store.set("n2",$("#n2").value.trim());closeAll();status();wStatus();toast("Nomes salvos")};
+
+let cDeck="pretas";
+document.querySelectorAll("#cDeck button").forEach(b=>b.onclick=()=>{cDeck=b.dataset.v;document.querySelectorAll("#cDeck button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#cTitleWrap").style.display=cDeck==="pretas"?"":"none"});
+function fillCreate(){const l=$("#cList");l.innerHTML="";const cs=store.get("custom",[]);if(!cs.length){l.innerHTML='<p class="empty">Nenhuma carta criada ainda.</p>';return}
+  cs.forEach((c,i)=>{const it=document.createElement("div");it.className="item";const t=document.createElement("span");t.textContent=(c.deck==="brancas"?"Branca: ":"Preta: ")+(c.title?c.title+". ":"")+c.text;const rm=document.createElement("button");rm.textContent="Apagar";rm.onclick=()=>{cs.splice(i,1);store.set("custom",cs);fillCreate()};it.append(t,rm);l.append(it)})}
+$("#cSave").onclick=()=>{const text=$("#cText").value.trim();if(!text){toast("Escreva o que a carta diz");return}const cs=store.get("custom",[]);cs.push({deck:cDeck,title:cDeck==="pretas"?$("#cTitle").value.trim():"",text});store.set("custom",cs);$("#cText").value="";$("#cTitle").value="";fillCreate();toast("Carta adicionada")};
+function fillKept(){const l=$("#kList");l.innerHTML="";const k=store.get("kept",[]);if(!k.length){l.innerHTML='<p class="empty">Nenhuma carta guardada. Quando sair um Vale Desejo, toque em Guardar.</p>';return}
+  k.forEach((c,i)=>{const it=document.createElement("div");it.className="item";const t=document.createElement("span");t.textContent=c+": pedir qualquer coisa dentro dos limites combinados.";const u=document.createElement("button");u.textContent="Usar";u.onclick=()=>{k.splice(i,1);store.set("kept",k);fillKept();status();toast("Vale Desejo usado")};it.append(t,u);l.append(it)})}
+
+// ---------- roleta ----------
+const SEG=[
+ {k:"PROVOCAÇÃO",label:"Provocação",white:false},
+ {k:"INTIMIDADE",label:"Intimidade",white:true},
+ {k:"AÇÃO",label:"Ação",white:false},
+ {k:"DOMÍNIO",label:"Domínio",white:false},
+ {k:"PROVOCAÇÃO",label:"Provocação",white:false},
+ {k:"INTIMIDADE",label:"Intimidade",white:true},
+ {k:"AÇÃO",label:"Ação",white:false},
+ {k:"MÁSCARA",label:"Máscara",white:false},
+ {k:"CORINGA",label:"Coringa",white:false},
+];
+const piles={};
+function poolFor(k){
+  let base=(k==="INTIMIDADE"?W:B.filter(c=>c.cat===k));
+  const cc=customCards();
+  if(k==="INTIMIDADE")base=base.concat(cc.filter(c=>c.white));
+  if(k==="AÇÃO")base=base.concat(cc.filter(c=>!c.white));
+  return shuffle(base);
+}
+function takeFrom(k){if(!piles[k]||!piles[k].length)piles[k]=poolFor(k);return piles[k].pop()}
+(function drawWheel(){
+  const svg=$("#wSvg"),n=SEG.length,a=2*Math.PI/n,R=150,r0=0;let h="";
+  h+=`<circle r="158" fill="#0c0a0a" stroke="#DDB0A6" stroke-width="1.2"/>`;
+  SEG.forEach((s,i)=>{
+    const a0=i*a-Math.PI/2,a1=(i+1)*a-Math.PI/2;
+    const x0=R*Math.cos(a0),y0=R*Math.sin(a0),x1=R*Math.cos(a1),y1=R*Math.sin(a1);
+    const fill=s.white?"#FFFFFF":(i%2?"#15100f":"#0c0a0a");
+    h+=`<path d="M0 0L${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${fill}" stroke="#8E6A63" stroke-width=".8"/>`;
+    const mid=(i+.5)*a*180/Math.PI;
+    const col=s.white?"#8C4A43":"#DDB0A6";
+    const sym=s.k==="CORINGA"?"spark":(["PROVOCAÇÃO","MÁSCARA","INTIMIDADE"].includes(s.k)?"heart":"star");
+    h+=`<g transform="rotate(${mid})"><text transform="translate(0 -84) rotate(-90)" dominant-baseline="middle" fill="${col}" font-family="Poppins,sans-serif" font-size="9.5" font-weight="500" letter-spacing=".9" text-anchor="middle">${s.label.toUpperCase()}</text><use href="#i-${sym}" x="-6" y="-145" width="12" height="12" fill="${col}"/></g>`;
+  });
+  h+=`<circle r="150" fill="none" stroke="#DDB0A6" stroke-width="1.5"/>`;
+  for(let i=0;i<n*4;i++){const ang=i*360/(n*4);h+=`<line x1="0" y1="-154" x2="0" y2="-157" stroke="#8E6A63" stroke-width="1" transform="rotate(${ang})"/>`}
+  svg.innerHTML=h;
+})();
+let rot=0,spinning=false,wTurn=0,rCur=null;
+function wStatus(){const [a,b]=names();$("#wTurn").textContent=(a&&b)?`Vez de ${wTurn%2===0?a:b}`:""}
+$("#wheelChoice").onclick=()=>{show("wheel");wStatus()};
+$("#wHome").onclick=()=>show("home");
+function spin(){
+  if(spinning)return;spinning=true;$("#spin").disabled=true;$("#wInfo").textContent="Girando…";
+  const n=SEG.length,a=360/n,i=Math.floor(Math.random()*n);
+  const center=i*a+a/2+(Math.random()-.5)*a*.6;
+  const cur=((rot%360)+360)%360;
+  const delta=((360-center)-cur+720)%360;
+  rot+=360*5+delta;
+  $("#wSvg").style.transform=`rotate(${rot}deg)`;
+  const dur=matchMedia("(prefers-reduced-motion: reduce)").matches?50:4300;
+  setTimeout(()=>{
+    const s=SEG[i];$("#wInfo").textContent=`Caiu em ${s.label.toLowerCase()}`;
+    rCur=takeFrom(s.k);
+    const rc=$("#rcard");rc.classList.add("noanim");rc.classList.remove("flipped");rc.classList.toggle("white",!!rCur.white);
+    renderFront(rCur,$("#rfront"));
+    $("#rKeep").classList.toggle("on",rCur.title==="Vale Desejo");
+    $("#result").classList.add("on");
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{rc.classList.remove("noanim");setTimeout(()=>rc.classList.add("flipped"),250)}));
+    spinning=false;$("#spin").disabled=false;
+  },dur);
+}
+$("#spin").onclick=spin;
+$("#rAgain").onclick=()=>{$("#result").classList.remove("on");wTurn++;wStatus();$("#wInfo").textContent="Toque no centro pra girar";setTimeout(spin,250)};
+$("#rKeep").onclick=()=>{const k=store.get("kept",[]);k.push("Vale Desejo");store.set("kept",k);toast("Vale Desejo guardado");$("#rKeep").classList.remove("on");status()};
+$("#result").onclick=e=>{if(e.target.id==="result"){$("#result").classList.remove("on");wTurn++;wStatus();$("#wInfo").textContent="Toque no centro pra girar"}};
+
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),1800)}
+status();
+</script>
+</body>
+</html>

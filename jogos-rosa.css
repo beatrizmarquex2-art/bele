@@ -1,0 +1,54 @@
+/* ======== jogos: fundo rosinha, escuro ou claro, tudo menorzinho e fofo ======== */
+body[data-tab="jogos"] #main,body.gv #main{
+  --pink:#ff7fb9;--pink2:#ffc2de;--hot:#ff4f9a;--deep:#8a2f63;--panel:#43203a;--panel2:#552949;--line:#86466e;--black:#2e1429;--ink:#ffe9f3;--dim:#e6b3cc;--paper:#fff4f8;
+  --escene:#4d2345;--escene2:#63305a;
+  color:var(--ink);
+  background:#321530;background-image:radial-gradient(rgba(255,127,185,.22) 1.6px,transparent 1.6px);background-size:22px 22px;
+}
+body[data-tab="jogos"] #main::after{content:none}
+body.gv[data-gtheme="light"] #main{
+  --pink:#ff6fae;--pink2:#c2347a;--hot:#ff4f9a;--deep:#ffc3dc;--panel:#fff3f9;--panel2:#ffe3f0;--line:#ffb5d4;--black:#ffffff;--ink:#5a1f42;--dim:#a8607f;--paper:#fff;
+  --escene:#fff7fb;--escene2:#ffd0e5;
+  background:#ffeaf4;background-image:radial-gradient(rgba(255,111,174,.3) 1.6px,transparent 1.6px);background-size:22px 22px;
+}
+body[data-tab="jogos"] #main .title,body.gv #main .title{color:var(--pink2);text-shadow:2px 2px 0 var(--deep);letter-spacing:0;font-size:26px;margin:4px 0 12px}
+body.gv[data-gtheme="light"] #main .title{text-shadow:2px 2px 0 var(--deep)}
+body[data-tab="jogos"] #main .tile,body[data-tab="jogos"] #main .folder,body.gv #main .tile,body.gv #main .folder{box-shadow:3px 3px 0 var(--deep);border-radius:14px}
+body[data-tab="jogos"] #main .folder .ic,body[data-tab="jogos"] #main .tile .ic,body.gv #main .tile .ic,body.gv #main .folder .ic{filter:none}
+body.gv #main .box,body.gv #main .btn{border-radius:12px}
+body.gv[data-gtheme="light"] #main input,body.gv[data-gtheme="light"] #main textarea,body.gv[data-gtheme="light"] #main select{background:#fff;color:var(--ink)}
+body.gv[data-gtheme="light"] #main .btn{color:var(--ink)}
+body.gv[data-gtheme="light"] #main .btn.primary{color:#fff}
+
+/* pastas da aba de jogos: quadradinhas, 2 por linha, sem descrição */
+#v-jogos .folders{grid-template-columns:1fr 1fr;gap:12px}
+#v-jogos .folder{flex-direction:column;justify-content:center;text-align:center;aspect-ratio:1;padding:10px;margin:0;gap:6px}
+#v-jogos .folder .ic{font-size:44px}
+#v-jogos .folder div{align-items:center;flex:0}
+#v-jogos .folder b{font-size:19px}
+#v-jogos .folder span:not(.ic),#v-jogos .folder i{display:none}
+
+/* favoritos menorzinho */
+#favRow{padding:6px 10px!important;margin:0 0 12px!important;box-shadow:3px 3px 0 var(--deep)!important;border-radius:12px}
+#favRow .label{font-size:11px;margin:0 0 4px;display:inline-block;margin-right:8px}
+#favRow .muted{display:inline;font-size:11px;margin:0}
+#favRow .tiles{display:inline-flex;gap:6px;flex-wrap:wrap;vertical-align:middle}
+#favRow .tile{aspect-ratio:auto!important;flex-direction:row!important;align-items:center;min-height:0!important;padding:3px 8px!important;margin:0!important;gap:5px;box-shadow:2px 2px 0 var(--deep)!important}
+#favRow .tile .ic{font-size:16px!important}
+#favRow .tile b{font-size:12px}
+#favRow .tile span:not(.ic),#favRow .tile br{display:none}
+
+/* pastas de jogos: quadradinhos lado a lado, nome só */
+#v-jg-conhecer .tiles,#v-jg-juntas .tiles,#v-atelie .tiles{grid-template-columns:repeat(3,1fr);gap:10px}
+#v-jg-conhecer .tile,#v-jg-juntas .tile,#v-atelie .tile{aspect-ratio:1;min-height:0;padding:6px 4px;margin:0;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;grid-column:auto!important}
+#v-jg-conhecer .tile .ic,#v-jg-juntas .tile .ic,#v-atelie .tile .ic{font-size:30px}
+#v-jg-conhecer .tile b,#v-jg-juntas .tile b,#v-atelie .tile b{font-size:12px;line-height:1.15}
+#v-jg-conhecer .tile span:not(.ic):not(.favstar),#v-jg-juntas .tile span:not(.ic):not(.favstar),#v-atelie .tile span:not(.ic):not(.favstar),#v-jg-conhecer .tile br,#v-jg-juntas .tile br,#v-atelie .tile br{display:none}
+#v-jg-conhecer .tile>div,#v-jg-juntas .tile>div,#v-atelie .tile>div{display:block}
+#v-jg-conhecer .favstar,#v-jg-juntas .favstar,#v-atelie .favstar{top:2px;right:4px;font-size:16px}
+body.gv #main .title small{display:none}
+
+/* botãozinho do tema */
+#gthemeBtn{position:fixed;right:10px;top:calc(72px + env(safe-area-inset-top,0px));z-index:40;width:36px;height:36px;border-radius:50%;border:3px solid #ff7fb9;background:#43203a;font-size:18px;line-height:1;box-shadow:2px 2px 0 #8a2f63;opacity:.9}
+body[data-gtheme="light"] #gthemeBtn{background:#fff3f9;border-color:#ff6fae;box-shadow:2px 2px 0 #ffc3dc}
+#gthemeBtn[hidden]{display:none}
